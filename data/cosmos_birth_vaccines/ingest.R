@@ -28,8 +28,8 @@
 # imputed rather than left missing: counts as 5, percentages as 5 divided by
 # the row's patient count. The suppressed_flag stays 1 either way, to mark
 # the value as imputed. A blank percentage cell in a row with a real patient
-# count is also treated as suppressed (suppression means fewer than 10,
-# inclusive of 0) -- e.g. DC 2023 RSV in the CPT-birth session.
+# count is also treated as suppressed (suppression means 10 or fewer,
+# including 0) -- e.g. DC 2023 RSV in the CPT-birth session.
 # =============================================================================
 
 library(dplyr)
@@ -131,7 +131,7 @@ parse_measure <- function(raw) {
 # Helper: treat a blank percentage cell as suppressed. SlicerDicer leaves a
 # percentage blank (rather than "-") when the numerator is very small,
 # including zero -- e.g. DC 2023 RSV in the CPT-birth session. Since
-# suppressed_flag means "fewer than 10, inclusive of 0", flag these so they
+# suppressed_flag means "10 or fewer, including 0", flag these so they
 # are imputed like any other suppressed percentage. Only applied where the
 # row has a real (unsuppressed) patient count; with no usable denominator
 # there is nothing to impute against. Must run AFTER the pre-2023 RSV
