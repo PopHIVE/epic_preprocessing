@@ -120,6 +120,13 @@ normalize_county_name <- function(county) {
 state_fips <- all_fips %>%
   filter(geography_name %in% c(state.name,'District of Columbia', 'United States') & geography != '11001')
 
+# dcf::dcf_process_epic_staging() labels the SlicerDicer buckets '>= 15 and < 25'
+# and '>= 25 and < 45' as '15-25 Years' and '25-45 Years'. The upper bound is
+# exclusive, so they are ages 15-24 and 25-44.
+fix_age_labels <- function(age) {
+  dplyr::recode(age, `15-25 Years` = '15-24 Years', `25-45 Years` = '25-44 Years')
+}
+
 # -----------------------------------------------------------------------------
 # 3. Monthly injury data (opioid, firearm, heat - state level)
 # -----------------------------------------------------------------------------
@@ -127,7 +134,8 @@ monthly_injury <-vroom::vroom(
   "raw/opioid_od.csv.xz",
     ) %>%
   mutate(time = as.Date(paste(year, month, '01', sep='-'), format='%Y-%b-%d' ),
-         state = if_else(state =='Total', 'United States', state)
+         state = if_else(state =='Total', 'United States', state),
+         age = fix_age_labels(age)
   ) %>%
   rename(epic_n_ed_opioid = ed_opioid,
          epic_n_ed_firearm = firearms_initial,
@@ -174,7 +182,8 @@ yearly_injury <-vroom::vroom(
   mutate(year = stringr::str_extract(year, "\\b\\d{4}\\b"),
 
          time = as.Date(paste(year, '01', '01', sep='-'), format='%Y-%m-%d' ),
-         state = if_else(state =='Total', 'United States', state)
+         state = if_else(state =='Total', 'United States', state),
+         age = fix_age_labels(age)
   ) %>%
   rename(epic_n_ed_opioid = ed_opioid,
          epic_n_ed_firearm = firearms_initial,
