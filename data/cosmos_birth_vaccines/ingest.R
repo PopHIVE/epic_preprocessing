@@ -27,10 +27,9 @@
 # Suppressed cells ("10 or fewer" for counts, "-" for percentages) are
 # imputed rather than left missing: counts as 5, percentages as 5 divided by
 # the row's patient count. The suppressed_flag stays 1 either way, to mark
-# the value as imputed. Neither session's raw export contains any suppressed
-# cells as of the 2026-11-18 export, but both markers are still handled
-# defensively since they are standard Epic Cosmos suppression tokens and may
-# appear in future re-exports.
+# the value as imputed. A blank percentage cell in a row with a real patient
+# count is also treated as suppressed (suppression means fewer than 10,
+# inclusive of 0) -- e.g. DC 2023 RSV in the CPT-birth session.
 # =============================================================================
 
 library(dplyr)
@@ -123,8 +122,26 @@ parse_measure <- function(raw) {
   value[suppressed_count] <- 5
   list(
     value           = value,
-    suppressed_flag = as.integer(suppressed_count | suppressed_dash)
+    suppressed_flag = as.integer(suppressed_count | suppressed_dash),
+    blank           = is.na(raw) | raw == ""
   )
+}
+
+# ---------------------------------------------------------------------------
+# Helper: treat a blank percentage cell as suppressed. SlicerDicer leaves a
+# percentage blank (rather than "-") when the numerator is very small,
+# including zero -- e.g. DC 2023 RSV in the CPT-birth session. Since
+# suppressed_flag means "fewer than 10, inclusive of 0", flag these so they
+# are imputed like any other suppressed percentage. Only applied where the
+# row has a real (unsuppressed) patient count; with no usable denominator
+# there is nothing to impute against. Must run AFTER the pre-2023 RSV
+# override has cleared the `blank` marker for years the measure didn't exist.
+# ---------------------------------------------------------------------------
+flag_blank_as_suppressed <- function(measure, npt) {
+  has_denom <- !is.na(npt$value) & npt$suppressed_flag == 0
+  is_blank  <- measure$blank & has_denom
+  measure$suppressed_flag[is_blank] <- 1L
+  measure
 }
 
 # ---------------------------------------------------------------------------
@@ -135,7 +152,8 @@ parse_measure <- function(raw) {
 # ---------------------------------------------------------------------------
 impute_suppressed_pct <- function(measure, n_patients) {
   needs_impute <- measure$suppressed_flag == 1 & is.na(measure$value)
-  measure$value[needs_impute] <- 5 / n_patients[needs_impute] * 100
+  # Rounded to 2 decimals to match the precision of Epic's reported percentages
+  measure$value[needs_impute] <- round(5 / n_patients[needs_impute] * 100, 2)
   measure
 }
 
@@ -182,6 +200,13 @@ standardize_export <- function(file, password, label) {
   pre_2023 <- as.integer(data_raw$year) < 2023
   rsv$value[pre_2023]           <- NA
   rsv$suppressed_flag[pre_2023] <- 0
+  rsv$blank[pre_2023]           <- FALSE
+
+  # Blank percentage cells (with a real patient count) are suppressed small
+  # numerators, possibly zero -- flag them so they get imputed below.
+  vitk <- flag_blank_as_suppressed(vitk, npt)
+  rsv  <- flag_blank_as_suppressed(rsv,  npt)
+  hepb <- flag_blank_as_suppressed(hepb, npt)
 
   # Impute suppressed percentages as 5 / n_patients, since each is computed
   # by Epic Cosmos over the row's patient count. Done after the pre-2023
