@@ -48,9 +48,10 @@ Requires two things in the environment:
 - **Suppression.** Epic Cosmos suppresses patient counts of 10 or fewer as `"10 or
   fewer"` and percentages as `"-"`. Both are imputed rather than left missing: counts as
   5, percentages as 5 divided by the row's `epic_n_patients`. `suppressed_flag` stays 1
-  either way, to mark the value as imputed. As of the 2026-11-18 export neither session
-  has any suppressed cells at this year x state granularity, but both markers are still
-  handled defensively.
+  either way, to mark the value as imputed. A **blank** percentage cell in a row with a
+  real patient count is also treated as suppressed (suppression means fewer than 10,
+  inclusive of 0) and imputed the same way. As of the 2026-11-18 export the only such
+  cell is DC 2023 RSV in the CPT-birth session (n = 227).
 - **Coverage.** Both exports cover all 50 states and DC for every year 2018-2025, plus
   national (`"00"`). Territories and armed-forces codes in the export are dropped. State-level `epic_n_patients`
   reflects Epic's footprint among birthing facilities, not the underlying birth count.
