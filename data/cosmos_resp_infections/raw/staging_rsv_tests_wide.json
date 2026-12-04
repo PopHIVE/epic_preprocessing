@@ -1,0 +1,15 @@
+[
+  {
+    "file": "raw/staging_rsv_tests_wide/Admissions_Crosstab_2026-12-04T07_24_38.xlsx",
+    "md5": "3c263b9426cd2a5205e0790cb216a39e",
+    "date_processed": "2026-12-04 08:50:02.836483",
+    "Session Title": "Number of Admissions and Percentage with (All) Lab Components: RSV tests and Percentage with (Abnormal) Lab Components: RSV positive tests by Age at Admission Range and State of Residence",
+    "Session ID": "2887144",
+    "Data Model": "Admissions",
+    "Population Base": "All Admissions",
+    "Population Criteria Filters": "Diagnosis (All): J12-J18",
+    "Session Date Range": "1/1/2018 - 10/31/2026 (Based On Admission Date)",
+    "Export User": "Anne Shapiro",
+    "Date of Export": "12/4/2026"
+  }
+]
