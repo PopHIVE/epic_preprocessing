@@ -9,60 +9,60 @@
   },
   "resources": [
     {
-      "bytes": 157265,
-      "encoding": "ISO-8859-1",
-      "md5": "c33c36f7165310eca570abb4367953aa",
+      "bytes": 266697,
+      "encoding": "windows-1252",
+      "md5": "453565e248deb1f3d10baa9dcd4a6e01",
       "format": "csv",
       "name": "monthly_tests.csv",
       "filename": "monthly_tests.csv.gz",
       "versions": {
         "hash": [
+          "b8d789b7a3aa1d366870049f2542c39b4b1c03b8",
           "01889321fd2cab06ac7889403a32296861a478ca",
+          "0ef9d0236b42f79c7bf7368a0b4b2392289242c8",
+          "877764b5a049ae305f4630f26bd1d343bc11ce23",
+          "2f4a717cd1292307fe961b2f35bf5b80ebb4e2b6",
           "5ddf999e4995c7dd30ac45a0ce9e76516c3879f0",
           "f343ff92108f8093a06f9d52368abfb738ef0dc8",
           "9c75115330e34199aabf0bc0bb2a152d442f1d75",
           "2ee0009832c971f3c7318486b9e60b61757b31c3",
-          "db28a77504a7541bc8b2ec7dde346e6ef1762ab0",
-          "0ef9d0236b42f79c7bf7368a0b4b2392289242c8",
-          "877764b5a049ae305f4630f26bd1d343bc11ce23",
-          "2f4a717cd1292307fe961b2f35bf5b80ebb4e2b6",
-          "2ee0009832c971f3c7318486b9e60b61757b31c3"
+          "db28a77504a7541bc8b2ec7dde346e6ef1762ab0"
         ],
         "author": [
+          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
+          "Callie Annas <callie.annas@yale.edu>",
+          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
+          "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "Callie Annas <callie.annas@yale.edu>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "Callie Annas <callie.annas@yale.edu>",
           "danweinberger <daniel.weinberger@yale.edu>",
           "shoamoosavi <shoa.moosavi@yale.edu>",
-          "danweinberger <daniel.weinberger@yale.edu>",
-          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
-          "anshap32 <73296024+anshap32@users.noreply.github.com>",
-          "Callie Annas <callie.annas@yale.edu>",
-          "shoamoosavi <shoa.moosavi@yale.edu>"
+          "danweinberger <daniel.weinberger@yale.edu>"
         ],
         "date": [
+          "Mon Nov 23 10:01:04 2026 -0500",
           "Mon Nov 9 15:11:11 2026 -0500",
+          "Fri Oct 23 15:31:49 2026 -0400",
+          "Thu Oct 8 14:27:54 2026 -0400",
+          "Fri Sep 25 13:49:49 2026 -0400",
           "Fri Sep 4 10:18:08 2026 -0400",
           "Fri Aug 14 09:06:19 2026 -0400",
           "Sun Mar 22 22:43:01 2026 -0400",
           "Fri Mar 20 03:58:43 2026 -0400",
-          "Tue Feb 24 13:54:12 2026 -0500",
-          "Fri Oct 23 15:31:49 2026 -0400",
-          "Thu Oct 8 14:27:54 2026 -0400",
-          "Fri Sep 25 13:49:49 2026 -0400",
-          "Fri Mar 20 03:58:43 2026 -0400"
+          "Tue Feb 24 13:54:12 2026 -0500"
         ],
         "message": [
-          "anshap32 <ashapiro32@gmail.com>",
-          "updated respiratory and enterics data",
-          "addressing merge conflicts",
-          "corrects bug on import that was leading to nationallevel data being dropped  from standard file after 2021",
-          "Claude Sonnet 4.6 <noreply@anthropic.com>",
-          "reorganize the directory structure into distinct data projects for cosmos",
+          "Nov 19 updates: respiratory and enterics (#70)",
+          "Adding data up to 10/17/26 (#65)",
           "Oct 23 updates: respiratory and enterics (#62)",
           "Oct8 updates (#56)",
           "Updating respiratory infection data",
-          "Update cosmos_resp_infections with 2026-03-20 Epic exports"
+          "updated respiratory and enterics data",
+          "addressing merge conflicts",
+          "corrects bug on import that was leading to nationallevel data being dropped  from standard file after 2021",
+          "Update cosmos_resp_infections with 2026-03-20 Epic exports",
+          "reorganize the directory structure into distinct data projects for cosmos"
         ]
       },
       "source": [],
@@ -72,76 +72,197 @@
           "variable": "geography"
         }
       ],
-      "id_length": 0,
+      "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-11-19 14:41:14.010809",
-      "last_modified": "2026-11-19 14:41:14.010809",
-      "vintage": {},
-      "row_count": 18760,
-      "entity_count": 54,
+      "created": "2026-06-29 12:40:52.705622",
+      "last_modified": "2026-12-04 08:50:03.897484",
+      "vintage": "2026-12-04",
+      "row_count": 33072,
+      "entity_count": 52,
       "schema": {
         "fields": [
           {
-            "name": "time",
-            "duplicates": 18725,
+            "name": "geography",
+            "duplicates": 33020,
             "info": [],
-            "time_range": [0, 34],
+            "time_range": [0, 105],
             "type": "string",
             "missing": 0,
             "table": {
-              "2023-01-07": 536,
-              "2023-02-01": 536,
-              "2023-03-01": 536,
-              "2023-04-01": 536,
-              "2023-05-01": 536,
-              "2023-06-01": 536,
-              "2023-07-01": 536,
-              "2023-08-01": 536,
-              "2023-09-01": 536,
-              "2023-10-07": 536,
-              "2023-11-01": 536,
-              "2023-12-01": 536,
-              "2024-01-01": 536,
-              "2024-02-01": 536,
-              "2024-03-01": 536,
-              "2024-04-01": 536,
-              "2024-05-01": 536,
-              "2024-06-01": 536,
-              "2024-07-01": 536,
-              "2024-08-01": 536,
-              "2024-09-07": 536,
-              "2024-10-01": 536,
-              "2024-11-01": 536,
-              "2024-12-07": 536,
-              "2025-01-01": 536,
-              "2025-02-01": 536,
-              "2025-03-01": 536,
-              "2025-04-01": 536,
-              "2025-05-01": 536,
-              "2025-06-07": 536,
-              "2025-07-01": 536,
-              "2025-08-01": 536,
-              "2025-09-01": 536,
-              "2025-10-01": 536,
-              "2025-11-01": 536
+              "00": 636,
+              "01": 636,
+              "02": 636,
+              "04": 636,
+              "05": 636,
+              "06": 636,
+              "08": 636,
+              "09": 636,
+              "10": 636,
+              "11": 636,
+              "12": 636,
+              "13": 636,
+              "15": 636,
+              "16": 636,
+              "17": 636,
+              "18": 636,
+              "19": 636,
+              "20": 636,
+              "21": 636,
+              "22": 636,
+              "23": 636,
+              "24": 636,
+              "25": 636,
+              "26": 636,
+              "27": 636,
+              "28": 636,
+              "29": 636,
+              "30": 636,
+              "31": 636,
+              "32": 636,
+              "33": 636,
+              "34": 636,
+              "35": 636,
+              "36": 636,
+              "37": 636,
+              "38": 636,
+              "39": 636,
+              "40": 636,
+              "41": 636,
+              "42": 636,
+              "44": 636,
+              "45": 636,
+              "46": 636,
+              "47": 636,
+              "48": 636,
+              "49": 636,
+              "50": 636,
+              "51": 636,
+              "53": 636,
+              "54": 636,
+              "55": 636,
+              "56": 636
             }
           },
           {
-            "name": "geography",
-            "duplicates": 18706,
+            "name": "time",
+            "duplicates": 32966,
             "info": [],
-            "time_range": [0, 34],
-            "type": "integer",
+            "time_range": [0, 105],
+            "type": "string",
             "missing": 0,
-            "mean": 29.541045,
-            "sd": 17.086339,
-            "min": 0,
-            "max": 72
+            "table": {
+              "2018-01-31": 312,
+              "2018-02-28": 312,
+              "2018-03-31": 312,
+              "2018-04-30": 312,
+              "2018-05-31": 312,
+              "2018-06-30": 312,
+              "2018-07-31": 312,
+              "2018-08-31": 312,
+              "2018-09-30": 312,
+              "2018-10-31": 312,
+              "2018-11-30": 312,
+              "2018-12-31": 312,
+              "2019-01-31": 312,
+              "2019-02-28": 312,
+              "2019-03-31": 312,
+              "2019-04-30": 312,
+              "2019-05-31": 312,
+              "2019-06-30": 312,
+              "2019-07-31": 312,
+              "2019-08-31": 312,
+              "2019-09-30": 312,
+              "2019-10-31": 312,
+              "2019-11-30": 312,
+              "2019-12-31": 312,
+              "2020-01-31": 312,
+              "2020-02-29": 312,
+              "2020-03-31": 312,
+              "2020-04-30": 312,
+              "2020-05-31": 312,
+              "2020-06-30": 312,
+              "2020-07-31": 312,
+              "2020-08-31": 312,
+              "2020-09-30": 312,
+              "2020-10-31": 312,
+              "2020-11-30": 312,
+              "2020-12-31": 312,
+              "2021-01-31": 312,
+              "2021-02-28": 312,
+              "2021-03-31": 312,
+              "2021-04-30": 312,
+              "2021-05-31": 312,
+              "2021-06-30": 312,
+              "2021-07-31": 312,
+              "2021-08-31": 312,
+              "2021-09-30": 312,
+              "2021-10-31": 312,
+              "2021-11-30": 312,
+              "2021-12-31": 312,
+              "2022-01-31": 312,
+              "2022-02-28": 312,
+              "2022-03-31": 312,
+              "2022-04-30": 312,
+              "2022-05-31": 312,
+              "2022-06-30": 312,
+              "2022-07-31": 312,
+              "2022-08-31": 312,
+              "2022-09-30": 312,
+              "2022-10-31": 312,
+              "2022-11-30": 312,
+              "2022-12-31": 312,
+              "2023-01-31": 312,
+              "2023-02-28": 312,
+              "2023-03-31": 312,
+              "2023-04-30": 312,
+              "2023-05-31": 312,
+              "2023-06-30": 312,
+              "2023-07-31": 312,
+              "2023-08-31": 312,
+              "2023-09-30": 312,
+              "2023-10-31": 312,
+              "2023-11-30": 312,
+              "2023-12-31": 312,
+              "2024-01-31": 312,
+              "2024-02-29": 312,
+              "2024-03-31": 312,
+              "2024-04-30": 312,
+              "2024-05-31": 312,
+              "2024-06-30": 312,
+              "2024-07-31": 312,
+              "2024-08-31": 312,
+              "2024-09-30": 312,
+              "2024-10-31": 312,
+              "2024-11-30": 312,
+              "2024-12-31": 312,
+              "2025-01-31": 312,
+              "2025-02-28": 312,
+              "2025-03-31": 312,
+              "2025-04-30": 312,
+              "2025-05-31": 312,
+              "2025-06-30": 312,
+              "2025-07-31": 312,
+              "2025-08-31": 312,
+              "2025-09-30": 312,
+              "2025-10-31": 312,
+              "2025-11-30": 312,
+              "2025-12-31": 312,
+              "2026-01-31": 312,
+              "2026-02-28": 312,
+              "2026-03-31": 312,
+              "2026-04-30": 312,
+              "2026-05-31": 312,
+              "2026-06-30": 312,
+              "2026-07-31": 312,
+              "2026-08-31": 312,
+              "2026-09-30": 312,
+              "2026-10-31": 312
+            }
           },
           {
             "name": "age",
-            "duplicates": 18750,
+            "duplicates": 33066,
             "info": {
               "id": "age",
               "short_name": "Age",
@@ -157,77 +278,21 @@
                 }
               ]
             },
-            "time_range": [0, 34],
+            "time_range": [0, 105],
             "type": "string",
             "missing": 0,
             "table": {
-              "1-4 Years": 1855,
-              "18-39 Years": 1890,
-              "18-49 Years": 1855,
-              "40-64 Years": 1890,
-              "5-17 Years": 1890,
-              "50-64 Years": 1855,
-              "65+ Years": 1890,
-              "<1 Years": 1855,
-              "<5 Years": 1890,
-              "Total": 1890
+              "<5 Years": 5512,
+              "18-39 Years": 5512,
+              "40-64 Years": 5512,
+              "5-17 Years": 5512,
+              "65+ Years": 5512,
+              "Total": 5512
             }
           },
           {
-            "name": "epic_pct_rsv_pos_tests",
-            "duplicates": 17066,
-            "info": {
-              "id": "epic_pct_rsv_pos_tests",
-              "short_name": "RSV Positive Tests Patients (%)",
-              "long_name": "RSV Positive Tests Emergency Room (ER) Encounters (%)",
-              "short_description": "Percentage of RSV Positive Tests patients among all ER encounters.",
-              "long_description": "Percentage of emergency room encounters attributable to RSV Positive Tests ICD-10-CM codes, calculated as the count divided by total all-cause ER encounters.",
-              "measure_type": "percent",
-              "unit": "%",
-              "sources": [
-                {
-                  "id": "epic_cosmos"
-                }
-              ],
-              "category": "respiratory"
-            },
-            "time_range": [0, 34],
-            "type": "float",
-            "missing": 12818,
-            "mean": 5.865961,
-            "sd": 8.028566,
-            "min": 0.01,
-            "max": 55.56
-          },
-          {
-            "name": "epic_pct_j12_j18_tested_rsv",
-            "duplicates": 12767,
-            "info": {
-              "id": "epic_pct_j12_j18_tested_rsv",
-              "short_name": "J12-J18 Tested RSV Patients (%)",
-              "long_name": "J12-J18 Tested RSV Emergency Room (ER) Encounters (%)",
-              "short_description": "Percentage of J12-J18 Tested RSV patients among all ER encounters.",
-              "long_description": "Percentage of emergency room encounters attributable to J12-J18 Tested RSV ICD-10-CM codes, calculated as the count divided by total all-cause ER encounters.",
-              "measure_type": "percent",
-              "unit": "%",
-              "sources": [
-                {
-                  "id": "epic_cosmos"
-                }
-              ],
-              "category": "respiratory"
-            },
-            "time_range": [0, 34],
-            "type": "float",
-            "missing": 2327,
-            "mean": 46.677871,
-            "sd": 17.338592,
-            "min": 0.84,
-            "max": 100
-          },
-          {
             "name": "epic_n_ed_j12_j18",
-            "duplicates": 13406,
+            "duplicates": 28131,
             "info": {
               "id": "epic_n_ed_j12_j18",
               "short_name": "Pneumonia (J12-J18) Patients",
@@ -243,23 +308,153 @@
               ],
               "category": "respiratory"
             },
-            "time_range": [0, 34],
+            "time_range": [0, 105],
             "type": "integer",
             "missing": 0,
-            "mean": 4051.154851,
-            "sd": 24608.215787,
+            "mean": 1549.368801,
+            "sd": 8703.618186,
             "min": 5,
-            "max": 917730
+            "max": 206559
+          },
+          {
+            "name": "epic_n_ed_j12_j18_suppressed_flag",
+            "duplicates": 33070,
+            "info": {
+              "id": "epic_n_ed_j12_j18_suppressed_flag",
+              "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+              "long_name": "Suppression flag for number of pneumonia admissions (J12-J18)",
+              "short_description": "Indicates whether the value was suppressed and imputed.",
+              "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions) and the count was imputed as 5; 0 otherwise. Note: despite the 'ed' in the variable name, epic_n_ed_j12_j18 counts hospital admissions with a J12-J18 diagnosis (Admissions data model), not ED encounters.",
+              "measure_type": "Binary",
+              "unit": "0/1",
+              "time_resolution": "Month",
+              "sources": [
+                {
+                  "id": "epic_cosmos"
+                }
+              ]
+            },
+            "time_range": [0, 105],
+            "type": "integer",
+            "missing": 0,
+            "mean": 0.101808,
+            "sd": 0.3024,
+            "min": 0,
+            "max": 1
+          },
+          {
+            "name": "epic_pct_j12_j18_tested_rsv",
+            "duplicates": 26131,
+            "info": {
+              "id": "epic_pct_j12_j18_tested_rsv",
+              "short_name": "J12-J18 Tested RSV Patients (%)",
+              "long_name": "J12-J18 Tested RSV Emergency Room (ER) Encounters (%)",
+              "short_description": "Percentage of J12-J18 Tested RSV patients among all ER encounters.",
+              "long_description": "Percentage of emergency room encounters attributable to J12-J18 Tested RSV ICD-10-CM codes, calculated as the count divided by total all-cause ER encounters.",
+              "measure_type": "percent",
+              "unit": "%",
+              "sources": [
+                {
+                  "id": "epic_cosmos"
+                }
+              ],
+              "category": "respiratory"
+            },
+            "time_range": [0, 105],
+            "type": "float",
+            "missing": 7186,
+            "mean": 44.126813,
+            "sd": 19.868789,
+            "min": 0.87,
+            "max": 100
+          },
+          {
+            "name": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+            "duplicates": 33070,
+            "info": {
+              "id": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+              "short_name": "Suppressed flag: percent tested for RSV",
+              "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) tested for RSV",
+              "short_description": "Indicates whether the value was suppressed (and left missing).",
+              "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions tested for RSV); 0 otherwise. Flagged values are left missing, not imputed.",
+              "measure_type": "Binary",
+              "unit": "0/1",
+              "time_resolution": "Month",
+              "sources": [
+                {
+                  "id": "epic_cosmos"
+                }
+              ]
+            },
+            "time_range": [0, 105],
+            "type": "integer",
+            "missing": 0,
+            "mean": 0.217284,
+            "sd": 0.412403,
+            "min": 0,
+            "max": 1
+          },
+          {
+            "name": "epic_pct_rsv_pos_tests",
+            "duplicates": 31419,
+            "info": {
+              "id": "epic_pct_rsv_pos_tests",
+              "short_name": "RSV Positive Tests Patients (%)",
+              "long_name": "RSV Positive Tests Emergency Room (ER) Encounters (%)",
+              "short_description": "Percentage of RSV Positive Tests patients among all ER encounters.",
+              "long_description": "Percentage of emergency room encounters attributable to RSV Positive Tests ICD-10-CM codes, calculated as the count divided by total all-cause ER encounters.",
+              "measure_type": "percent",
+              "unit": "%",
+              "sources": [
+                {
+                  "id": "epic_cosmos"
+                }
+              ],
+              "category": "respiratory"
+            },
+            "time_range": [0, 105],
+            "type": "float",
+            "missing": 26918,
+            "mean": 6.751594,
+            "sd": 9.868024,
+            "min": 0.02,
+            "max": 67.31
+          },
+          {
+            "name": "epic_pct_rsv_pos_tests_suppressed_flag",
+            "duplicates": 33070,
+            "info": {
+              "id": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "short_name": "Suppressed flag: percent RSV positive",
+              "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) with a positive RSV test",
+              "short_description": "Indicates whether the value was suppressed (and left missing).",
+              "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions with a positive RSV test); 0 otherwise. Flagged values are left missing, not imputed.",
+              "measure_type": "Binary",
+              "unit": "0/1",
+              "time_resolution": "Month",
+              "sources": [
+                {
+                  "id": "epic_cosmos"
+                }
+              ]
+            },
+            "time_range": [0, 105],
+            "type": "integer",
+            "missing": 0,
+            "mean": 0.813921,
+            "sd": 0.389176,
+            "min": 0,
+            "max": 1
           },
           {
             "name": "suppressed_rsv_test",
-            "duplicates": 18758,
+            "duplicates": 33070,
             "info": {
               "id": "suppressed_rsv_test",
               "short_name": "RSV Test Count Suppressed?",
               "long_name": "Suppression flag for RSV test encounter count",
-              "short_description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-              "long_description": "Binary indicator: 1 if the count of J12-J18 pneumonia encounters with RSV testing (epic_n_ed_j12_j18) was suppressed due to fewer than 10 cases, in which case the count is imputed as 5. Otherwise 0.",
+              "short_description": "Binary indicator: 1 if the J12-J18 admission count was suppressed (10 or fewer), 0 otherwise.",
+              "long_description": "Legacy flag kept for backward compatibility; identical to epic_n_ed_j12_j18_suppressed_flag. 1 if the count of J12-J18 pneumonia admissions (epic_n_ed_j12_j18) was suppressed by Epic Cosmos (10 or fewer), in which case the count is imputed as 5. Otherwise 0. Use the per-measure flags for the percent measures.",
               "measure_type": "binary",
               "time_resolution": "Month",
               "sources": [
@@ -268,11 +463,11 @@
                 }
               ]
             },
-            "time_range": [0, 34],
+            "time_range": [0, 105],
             "type": "integer",
             "missing": 0,
-            "mean": 0.08193,
-            "sd": 0.274265,
+            "mean": 0.101808,
+            "sd": 0.3024,
             "min": 0,
             "max": 1
           }
@@ -548,12 +743,57 @@
         },
         "epic_pct_rsv_pos_tests.1": {
           "id": "epic_pct_rsv_pos_tests",
-          "short_name": "Percent positive",
-          "long_name": "Percent of tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV",
-          "short_description": "Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.",
-          "long_description": "Percent of RSV tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+          "short_name": "Percent with positive RSV test",
+          "long_name": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive RSV test",
+          "short_description": "Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.",
+          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive (abnormal) RSV lab result. The denominator is all J12-J18 admissions in the cell (epic_n_ed_j12_j18), not only those tested, so this is not test positivity; test positivity among those tested can be approximated as epic_pct_rsv_pos_tests / epic_pct_j12_j18_tested_rsv * 100. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number of admissions with a positive test (10 or fewer), the value is left missing (not imputed). See epic_pct_rsv_pos_tests_suppressed_flag.",
           "measure_type": "percent",
           "unit": "%",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_pct_rsv_pos_tests_suppressed_flag": {
+          "id": "epic_pct_rsv_pos_tests_suppressed_flag",
+          "short_name": "Suppressed flag: percent RSV positive",
+          "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) with a positive RSV test",
+          "short_description": "Indicates whether the value was suppressed (and left missing).",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions with a positive RSV test); 0 otherwise. Flagged values are left missing, not imputed.",
+          "measure_type": "Binary",
+          "unit": "0/1",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_pct_j12_j18_tested_rsv_suppressed_flag": {
+          "id": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+          "short_name": "Suppressed flag: percent tested for RSV",
+          "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) tested for RSV",
+          "short_description": "Indicates whether the value was suppressed (and left missing).",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions tested for RSV); 0 otherwise. Flagged values are left missing, not imputed.",
+          "measure_type": "Binary",
+          "unit": "0/1",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_n_ed_j12_j18_suppressed_flag": {
+          "id": "epic_n_ed_j12_j18_suppressed_flag",
+          "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+          "long_name": "Suppression flag for number of pneumonia admissions (J12-J18)",
+          "short_description": "Indicates whether the value was suppressed and imputed.",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions) and the count was imputed as 5; 0 otherwise. Note: despite the 'ed' in the variable name, epic_n_ed_j12_j18 counts hospital admissions with a J12-J18 diagnosis (Admissions data model), not ED encounters.",
+          "measure_type": "Binary",
+          "unit": "0/1",
           "time_resolution": "Month",
           "sources": [
             {
@@ -565,8 +805,8 @@
           "id": "suppressed_rsv_test",
           "short_name": "RSV Test Count Suppressed?",
           "long_name": "Suppression flag for RSV test encounter count",
-          "short_description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-          "long_description": "Binary indicator: 1 if the count of J12-J18 pneumonia encounters with RSV testing (epic_n_ed_j12_j18) was suppressed due to fewer than 10 cases, in which case the count is imputed as 5. Otherwise 0.",
+          "short_description": "Binary indicator: 1 if the J12-J18 admission count was suppressed (10 or fewer), 0 otherwise.",
+          "long_description": "Legacy flag kept for backward compatibility; identical to epic_n_ed_j12_j18_suppressed_flag. 1 if the count of J12-J18 pneumonia admissions (epic_n_ed_j12_j18) was suppressed by Epic Cosmos (10 or fewer), in which case the count is imputed as 5. Otherwise 0. Use the per-measure flags for the percent measures.",
           "measure_type": "binary",
           "time_resolution": "Month",
           "sources": [
@@ -639,7 +879,7 @@
           "short_name": "Percent tested",
           "long_name": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV",
           "short_description": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV.",
-          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number tested (10 or fewer), the value is left missing (not imputed). See epic_pct_j12_j18_tested_rsv_suppressed_flag.",
           "measure_type": "percent",
           "unit": "%",
           "time_resolution": "Month",
@@ -653,7 +893,7 @@
           "epic_cosmos": {
             "name": "Epic Cosmos",
             "url": "https://cosmos.epic.com/",
-            "date_accessed": 2025,
+            "date_accessed": 2026,
             "organization": "Epic Systems",
             "organization_url": "https://www.epic.com/",
             "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from over 300 million patients across more than 1,600 hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. The dataset includes emergency department visits, diagnoses, immunizations, laboratory results, and other clinical data. Due to privacy protections, counts fewer than 10 are suppressed and imputed. Coverage extends across all U.S. states and territories. Note that county-level and city-level stratifications could differ markedly in total sample size due to high levels of missingness of county data in some states.",
@@ -681,63 +921,63 @@
           "id": "_catalog"
         }
       },
-      "sha512": "e8bbd2b9b604f10b7c75f6ef5d2ce4bc942c5ff6a49587b87ee1e4ffcaa888064a1bfcbb2f078bd50eb90887db9da9158f7c66168ddb76cc25d2126c90ad9600"
+      "sha512": "5be2ff8eedb4a8485801b6248e04a3dfbb41a7cc2915c5e3333889c3fd2f93bcb485b297577c2c8abc724607d45afc3dc1c4b9676653ce1cbe27d22a89b36ab0"
     },
     {
       "bytes": 168055,
-      "encoding": "ISO-8859-1",
-      "md5": "511d823339dcf083feb9bc6cd50f3f5e",
+      "encoding": "windows-1252",
+      "md5": "e4582b26d9bf8ec815d39de50065572d",
       "format": "csv",
       "name": "no_geo.csv",
       "filename": "no_geo.csv.gz",
       "versions": {
         "hash": [
+          "b8d789b7a3aa1d366870049f2542c39b4b1c03b8",
           "01889321fd2cab06ac7889403a32296861a478ca",
+          "0ef9d0236b42f79c7bf7368a0b4b2392289242c8",
+          "877764b5a049ae305f4630f26bd1d343bc11ce23",
+          "2f4a717cd1292307fe961b2f35bf5b80ebb4e2b6",
           "a4233472316926bf879d374f0b530625f331fe54",
           "9abd3009fdfdc116c9da28729693a3619884aa3c",
           "9c75115330e34199aabf0bc0bb2a152d442f1d75",
           "2ee0009832c971f3c7318486b9e60b61757b31c3",
-          "db28a77504a7541bc8b2ec7dde346e6ef1762ab0",
-          "0ef9d0236b42f79c7bf7368a0b4b2392289242c8",
-          "877764b5a049ae305f4630f26bd1d343bc11ce23",
-          "2f4a717cd1292307fe961b2f35bf5b80ebb4e2b6",
-          "2ee0009832c971f3c7318486b9e60b61757b31c3"
+          "db28a77504a7541bc8b2ec7dde346e6ef1762ab0"
         ],
         "author": [
+          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
+          "Callie Annas <callie.annas@yale.edu>",
+          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
+          "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "Callie Annas <callie.annas@yale.edu>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "danweinberger <daniel.weinberger@yale.edu>",
           "shoamoosavi <shoa.moosavi@yale.edu>",
-          "danweinberger <daniel.weinberger@yale.edu>",
-          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
-          "anshap32 <73296024+anshap32@users.noreply.github.com>",
-          "Callie Annas <callie.annas@yale.edu>",
-          "shoamoosavi <shoa.moosavi@yale.edu>"
+          "danweinberger <daniel.weinberger@yale.edu>"
         ],
         "date": [
+          "Mon Nov 23 10:01:04 2026 -0500",
           "Mon Nov 9 15:11:11 2026 -0500",
+          "Fri Oct 23 15:31:49 2026 -0400",
+          "Thu Oct 8 14:27:54 2026 -0400",
+          "Fri Sep 25 13:49:49 2026 -0400",
           "Fri Sep 4 13:31:40 2026 -0400",
           "Wed Aug 12 13:49:55 2026 -0400",
           "Sun Mar 22 22:43:01 2026 -0400",
           "Fri Mar 20 03:58:43 2026 -0400",
-          "Tue Feb 24 13:54:12 2026 -0500",
-          "Fri Oct 23 15:31:49 2026 -0400",
-          "Thu Oct 8 14:27:54 2026 -0400",
-          "Fri Sep 25 13:49:49 2026 -0400",
-          "Fri Mar 20 03:58:43 2026 -0400"
+          "Tue Feb 24 13:54:12 2026 -0500"
         ],
         "message": [
-          "anshap32 <ashapiro32@gmail.com>",
-          "update epic correct dates",
-          "Delete data/cosmos_resp_infections/standard/no_geo.csv.gz",
-          "corrects bug on import that was leading to nationallevel data being dropped  from standard file after 2021",
-          "Claude Sonnet 4.6 <noreply@anthropic.com>",
-          "reorganize the directory structure into distinct data projects for cosmos",
+          "Nov 19 updates: respiratory and enterics (#70)",
+          "Adding data up to 10/17/26 (#65)",
           "Oct 23 updates: respiratory and enterics (#62)",
           "Oct8 updates (#56)",
           "Updating respiratory infection data",
-          "Update cosmos_resp_infections with 2026-03-20 Epic exports"
+          "update epic correct dates",
+          "Delete data/cosmos_resp_infections/standard/no_geo.csv.gz",
+          "corrects bug on import that was leading to nationallevel data being dropped  from standard file after 2021",
+          "Update cosmos_resp_infections with 2026-03-20 Epic exports",
+          "reorganize the directory structure into distinct data projects for cosmos"
         ]
       },
       "source": [],
@@ -747,11 +987,11 @@
           "variable": "geography"
         }
       ],
-      "id_length": 0,
+      "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-11-19 14:41:14.040093",
-      "last_modified": "2026-11-19 14:41:14.040093",
+      "created": "2026-10-21 14:33:37.819448",
+      "last_modified": "2026-12-04 08:50:04.527737",
       "vintage": "2025-12-18",
       "row_count": 20650,
       "entity_count": 54,
@@ -824,6 +1064,8 @@
             "type": "string",
             "missing": 0,
             "table": {
+              "<1 Years": 1855,
+              "<5 Years": 1890,
               "1-4 Years": 1855,
               "18-39 Years": 1890,
               "18-49 Years": 1855,
@@ -831,8 +1073,6 @@
               "5-17 Years": 1890,
               "50-64 Years": 1855,
               "65+ Years": 1890,
-              "<1 Years": 1855,
-              "<5 Years": 1890,
               "NA": 1890,
               "Total": 1890
             }
@@ -842,12 +1082,64 @@
             "duplicates": 20596,
             "info": [],
             "time_range": [0, 34],
-            "type": "integer",
+            "type": "string",
             "missing": 0,
-            "mean": 29.550847,
-            "sd": 17.08465,
-            "min": 0,
-            "max": 72
+            "table": {
+              "00": 385,
+              "01": 385,
+              "02": 385,
+              "04": 385,
+              "05": 385,
+              "06": 385,
+              "08": 385,
+              "09": 385,
+              "10": 385,
+              "11": 385,
+              "12": 385,
+              "13": 385,
+              "15": 385,
+              "16": 385,
+              "17": 385,
+              "18": 385,
+              "19": 385,
+              "20": 385,
+              "21": 385,
+              "22": 385,
+              "23": 385,
+              "24": 385,
+              "25": 385,
+              "26": 385,
+              "27": 385,
+              "28": 385,
+              "29": 385,
+              "30": 385,
+              "31": 385,
+              "32": 385,
+              "33": 385,
+              "34": 385,
+              "35": 385,
+              "36": 385,
+              "37": 385,
+              "38": 385,
+              "39": 385,
+              "40": 385,
+              "41": 385,
+              "42": 385,
+              "44": 245,
+              "45": 385,
+              "46": 385,
+              "47": 385,
+              "48": 385,
+              "49": 385,
+              "50": 385,
+              "51": 385,
+              "52": 385,
+              "53": 385,
+              "54": 385,
+              "55": 385,
+              "56": 385,
+              "72": 385
+            }
           },
           {
             "name": "positive_rsv_tests_(%)",
@@ -2891,12 +3183,57 @@
         },
         "epic_pct_rsv_pos_tests.1": {
           "id": "epic_pct_rsv_pos_tests",
-          "short_name": "Percent positive",
-          "long_name": "Percent of tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV",
-          "short_description": "Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.",
-          "long_description": "Percent of RSV tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+          "short_name": "Percent with positive RSV test",
+          "long_name": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive RSV test",
+          "short_description": "Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.",
+          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive (abnormal) RSV lab result. The denominator is all J12-J18 admissions in the cell (epic_n_ed_j12_j18), not only those tested, so this is not test positivity; test positivity among those tested can be approximated as epic_pct_rsv_pos_tests / epic_pct_j12_j18_tested_rsv * 100. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number of admissions with a positive test (10 or fewer), the value is left missing (not imputed). See epic_pct_rsv_pos_tests_suppressed_flag.",
           "measure_type": "percent",
           "unit": "%",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_pct_rsv_pos_tests_suppressed_flag": {
+          "id": "epic_pct_rsv_pos_tests_suppressed_flag",
+          "short_name": "Suppressed flag: percent RSV positive",
+          "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) with a positive RSV test",
+          "short_description": "Indicates whether the value was suppressed (and left missing).",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions with a positive RSV test); 0 otherwise. Flagged values are left missing, not imputed.",
+          "measure_type": "Binary",
+          "unit": "0/1",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_pct_j12_j18_tested_rsv_suppressed_flag": {
+          "id": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+          "short_name": "Suppressed flag: percent tested for RSV",
+          "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) tested for RSV",
+          "short_description": "Indicates whether the value was suppressed (and left missing).",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions tested for RSV); 0 otherwise. Flagged values are left missing, not imputed.",
+          "measure_type": "Binary",
+          "unit": "0/1",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_n_ed_j12_j18_suppressed_flag": {
+          "id": "epic_n_ed_j12_j18_suppressed_flag",
+          "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+          "long_name": "Suppression flag for number of pneumonia admissions (J12-J18)",
+          "short_description": "Indicates whether the value was suppressed and imputed.",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions) and the count was imputed as 5; 0 otherwise. Note: despite the 'ed' in the variable name, epic_n_ed_j12_j18 counts hospital admissions with a J12-J18 diagnosis (Admissions data model), not ED encounters.",
+          "measure_type": "Binary",
+          "unit": "0/1",
           "time_resolution": "Month",
           "sources": [
             {
@@ -2908,8 +3245,8 @@
           "id": "suppressed_rsv_test",
           "short_name": "RSV Test Count Suppressed?",
           "long_name": "Suppression flag for RSV test encounter count",
-          "short_description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-          "long_description": "Binary indicator: 1 if the count of J12-J18 pneumonia encounters with RSV testing (epic_n_ed_j12_j18) was suppressed due to fewer than 10 cases, in which case the count is imputed as 5. Otherwise 0.",
+          "short_description": "Binary indicator: 1 if the J12-J18 admission count was suppressed (10 or fewer), 0 otherwise.",
+          "long_description": "Legacy flag kept for backward compatibility; identical to epic_n_ed_j12_j18_suppressed_flag. 1 if the count of J12-J18 pneumonia admissions (epic_n_ed_j12_j18) was suppressed by Epic Cosmos (10 or fewer), in which case the count is imputed as 5. Otherwise 0. Use the per-measure flags for the percent measures.",
           "measure_type": "binary",
           "time_resolution": "Month",
           "sources": [
@@ -2982,7 +3319,7 @@
           "short_name": "Percent tested",
           "long_name": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV",
           "short_description": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV.",
-          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number tested (10 or fewer), the value is left missing (not imputed). See epic_pct_j12_j18_tested_rsv_suppressed_flag.",
           "measure_type": "percent",
           "unit": "%",
           "time_resolution": "Month",
@@ -2996,7 +3333,7 @@
           "epic_cosmos": {
             "name": "Epic Cosmos",
             "url": "https://cosmos.epic.com/",
-            "date_accessed": 2025,
+            "date_accessed": 2026,
             "organization": "Epic Systems",
             "organization_url": "https://www.epic.com/",
             "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from over 300 million patients across more than 1,600 hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. The dataset includes emergency department visits, diagnoses, immunizations, laboratory results, and other clinical data. Due to privacy protections, counts fewer than 10 are suppressed and imputed. Coverage extends across all U.S. states and territories. Note that county-level and city-level stratifications could differ markedly in total sample size due to high levels of missingness of county data in some states.",
@@ -3024,20 +3361,26 @@
           "id": "_catalog"
         }
       },
-      "sha512": "dfdcbcd3bfd4e9b6addf4b3c11628eb4d1908eefbe8bf8587908c6549cb241f3e3aae76d82509c9cab4bf243ebbedd97b3802ac6df70ee8e7f687063c491b57e"
+      "sha512": "ae3c7e4f00832c610551d23a3868a07fe5fe5b1b05669d9ab12f1aa5e33aeb63bfc3ef8232bbfe04ad666a8f63d310b533de09297ba967f88521d7063329d075"
     },
     {
       "bytes": 4360627,
-      "encoding": "ISO-8859-1",
-      "md5": "a3fa222a0e076cd5274d1710ed9f9eb9",
+      "encoding": "windows-1252",
+      "md5": "dbc278f970ca3021fbf096fb8c979c16",
       "format": "csv",
       "name": "weekly.csv",
       "filename": "weekly.csv.gz",
       "versions": {
         "hash": [
+          "b8d789b7a3aa1d366870049f2542c39b4b1c03b8",
           "01889321fd2cab06ac7889403a32296861a478ca",
+          "6a38bd46d8c5b9c816e943030f0ea0db95e75d31",
+          "0ef9d0236b42f79c7bf7368a0b4b2392289242c8",
+          "877764b5a049ae305f4630f26bd1d343bc11ce23",
+          "2f4a717cd1292307fe961b2f35bf5b80ebb4e2b6",
           "a4233472316926bf879d374f0b530625f331fe54",
           "5ddf999e4995c7dd30ac45a0ce9e76516c3879f0",
+          "31ca623ba2c308a0fb2016bca3b0af1cc8b063c6",
           "f343ff92108f8093a06f9d52368abfb738ef0dc8",
           "136f09a78b55fe37b19580f80773a83241dfbdfc",
           "31fef4ba67140f9275cba6fbf1a478c0ecd2336f",
@@ -3052,18 +3395,18 @@
           "47437419cf130d4e565eb07eade171a224a8731a",
           "2c613c6d91b4f136ba0b31624e327f9e566880bc",
           "e3edbf2a2e741062796effcf27df3a90254c9066",
-          "db28a77504a7541bc8b2ec7dde346e6ef1762ab0",
-          "6a38bd46d8c5b9c816e943030f0ea0db95e75d31",
-          "0ef9d0236b42f79c7bf7368a0b4b2392289242c8",
-          "877764b5a049ae305f4630f26bd1d343bc11ce23",
-          "2f4a717cd1292307fe961b2f35bf5b80ebb4e2b6",
-          "31ca623ba2c308a0fb2016bca3b0af1cc8b063c6",
-          "2ee0009832c971f3c7318486b9e60b61757b31c3"
+          "db28a77504a7541bc8b2ec7dde346e6ef1762ab0"
         ],
         "author": [
+          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
+          "Callie Annas <callie.annas@yale.edu>",
+          "Callie Annas <callie.annas@yale.edu>",
+          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
+          "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "Callie Annas <callie.annas@yale.edu>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
+          "Callie Annas <callie.annas@yale.edu>",
           "Callie Annas <callie.annas@yale.edu>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
@@ -3078,18 +3421,18 @@
           "danweinberger <daniel.weinberger@yale.edu>",
           "danweinberger <daniel.weinberger@yale.edu>",
           "danweinberger <daniel.weinberger@yale.edu>",
-          "danweinberger <daniel.weinberger@yale.edu>",
-          "Callie Annas <callie.annas@yale.edu>",
-          "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>",
-          "anshap32 <73296024+anshap32@users.noreply.github.com>",
-          "Callie Annas <callie.annas@yale.edu>",
-          "Callie Annas <callie.annas@yale.edu>",
-          "shoamoosavi <shoa.moosavi@yale.edu>"
+          "danweinberger <daniel.weinberger@yale.edu>"
         ],
         "date": [
+          "Mon Nov 23 10:01:04 2026 -0500",
           "Mon Nov 9 15:11:11 2026 -0500",
+          "Mon Nov 9 13:29:33 2026 -0500",
+          "Fri Oct 23 15:31:49 2026 -0400",
+          "Thu Oct 8 14:27:54 2026 -0400",
+          "Fri Sep 25 13:49:49 2026 -0400",
           "Fri Sep 4 13:31:40 2026 -0400",
           "Fri Sep 4 10:18:08 2026 -0400",
+          "Fri Aug 14 09:46:41 2026 -0400",
           "Fri Aug 14 09:06:19 2026 -0400",
           "Mon Aug 10 11:23:36 2026 -0400",
           "Fri Jul 31 11:01:58 2026 -0400",
@@ -3104,18 +3447,18 @@
           "Wed Mar 11 23:30:45 2026 -0400",
           "Wed Mar 11 22:55:34 2026 -0400",
           "Tue Mar 10 22:22:48 2026 -0400",
-          "Tue Feb 24 13:54:12 2026 -0500",
-          "Mon Nov 9 13:29:33 2026 -0500",
-          "Fri Oct 23 15:31:49 2026 -0400",
-          "Thu Oct 8 14:27:54 2026 -0400",
-          "Fri Sep 25 13:49:49 2026 -0400",
-          "Fri Aug 14 09:46:41 2026 -0400",
-          "Fri Mar 20 03:58:43 2026 -0400"
+          "Tue Feb 24 13:54:12 2026 -0500"
         ],
         "message": [
-          "anshap32 <ashapiro32@gmail.com>",
+          "Nov 19 updates: respiratory and enterics (#70)",
+          "Adding data up to 10/17/26 (#65)",
+          "Adding data up to 10/17/26",
+          "Oct 23 updates: respiratory and enterics (#62)",
+          "Oct8 updates (#56)",
+          "Updating respiratory infection data",
           "update epic correct dates",
           "updated respiratory and enterics data",
+          "updating with correct date range",
           "addressing merge conflicts",
           "added process to remove new data that are not yet complete",
           "update respiratory",
@@ -3125,18 +3468,12 @@
           "update epic data",
           "update epic cosmos data",
           "corrects bug on import that was leading to nationallevel data being dropped  from standard file after 2021",
-          "Claude Sonnet 4.6 <noreply@anthropic.com>",
+          "Update cosmos_resp_infections with 2026-03-20 Epic exports",
           "fixes date boundary issues on respiratory data",
           "fixes issues with date alignments",
           "fix flu def on epic resp",
           "update ingest to use new wide format of standard files, adds data back to 2018",
-          "reorganize the directory structure into distinct data projects for cosmos",
-          "Adding data up to 10/17/26",
-          "Oct 23 updates: respiratory and enterics (#62)",
-          "Oct8 updates (#56)",
-          "Updating respiratory infection data",
-          "updating with correct date range",
-          "Update cosmos_resp_infections with 2026-03-20 Epic exports"
+          "reorganize the directory structure into distinct data projects for cosmos"
         ]
       },
       "source": [],
@@ -3146,11 +3483,11 @@
           "variable": "geography"
         }
       ],
-      "id_length": 0,
+      "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-11-19 14:41:09.888542",
-      "last_modified": "2026-11-19 14:41:09.888542",
+      "created": "2026-06-29 12:40:52.725229",
+      "last_modified": "2026-12-04 08:49:50.77688",
       "vintage": "2026-02-19",
       "row_count": 167792,
       "entity_count": 52,
@@ -3161,12 +3498,62 @@
             "duplicates": 167740,
             "info": [],
             "time_range": [0, 460],
-            "type": "integer",
+            "type": "string",
             "missing": 0,
-            "mean": 28.403905,
-            "sd": 16.026193,
-            "min": 0,
-            "max": 56
+            "table": {
+              "00": 3227,
+              "01": 3223,
+              "02": 3227,
+              "04": 3227,
+              "05": 3227,
+              "06": 3227,
+              "08": 3227,
+              "09": 3227,
+              "10": 3227,
+              "11": 3227,
+              "12": 3227,
+              "13": 3227,
+              "15": 3227,
+              "16": 3227,
+              "17": 3225,
+              "18": 3227,
+              "19": 3227,
+              "20": 3227,
+              "21": 3227,
+              "22": 3227,
+              "23": 3227,
+              "24": 3227,
+              "25": 3227,
+              "26": 3227,
+              "27": 3227,
+              "28": 3227,
+              "29": 3227,
+              "30": 3227,
+              "31": 3227,
+              "32": 3227,
+              "33": 3227,
+              "34": 3226,
+              "35": 3227,
+              "36": 3227,
+              "37": 3227,
+              "38": 3227,
+              "39": 3226,
+              "40": 3227,
+              "41": 3227,
+              "42": 3227,
+              "44": 3227,
+              "45": 3227,
+              "46": 3227,
+              "47": 3227,
+              "48": 3227,
+              "49": 3227,
+              "50": 3227,
+              "51": 3227,
+              "53": 3227,
+              "54": 3227,
+              "55": 3223,
+              "56": 3227
+            }
           },
           {
             "name": "age",
@@ -3190,12 +3577,12 @@
             "type": "string",
             "missing": 0,
             "table": {
+              "<1 Years": 23972,
               "1-4 Years": 23972,
               "18-49 Years": 23970,
               "5-17 Years": 23972,
               "50-64 Years": 23969,
               "65+ Years": 23967,
-              "<1 Years": 23972,
               "Total": 23970
             }
           },
@@ -4224,12 +4611,57 @@
         },
         "epic_pct_rsv_pos_tests.1": {
           "id": "epic_pct_rsv_pos_tests",
-          "short_name": "Percent positive",
-          "long_name": "Percent of tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV",
-          "short_description": "Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.",
-          "long_description": "Percent of RSV tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+          "short_name": "Percent with positive RSV test",
+          "long_name": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive RSV test",
+          "short_description": "Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.",
+          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive (abnormal) RSV lab result. The denominator is all J12-J18 admissions in the cell (epic_n_ed_j12_j18), not only those tested, so this is not test positivity; test positivity among those tested can be approximated as epic_pct_rsv_pos_tests / epic_pct_j12_j18_tested_rsv * 100. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number of admissions with a positive test (10 or fewer), the value is left missing (not imputed). See epic_pct_rsv_pos_tests_suppressed_flag.",
           "measure_type": "percent",
           "unit": "%",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_pct_rsv_pos_tests_suppressed_flag": {
+          "id": "epic_pct_rsv_pos_tests_suppressed_flag",
+          "short_name": "Suppressed flag: percent RSV positive",
+          "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) with a positive RSV test",
+          "short_description": "Indicates whether the value was suppressed (and left missing).",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions with a positive RSV test); 0 otherwise. Flagged values are left missing, not imputed.",
+          "measure_type": "Binary",
+          "unit": "0/1",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_pct_j12_j18_tested_rsv_suppressed_flag": {
+          "id": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+          "short_name": "Suppressed flag: percent tested for RSV",
+          "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) tested for RSV",
+          "short_description": "Indicates whether the value was suppressed (and left missing).",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions tested for RSV); 0 otherwise. Flagged values are left missing, not imputed.",
+          "measure_type": "Binary",
+          "unit": "0/1",
+          "time_resolution": "Month",
+          "sources": [
+            {
+              "id": "epic_cosmos"
+            }
+          ]
+        },
+        "epic_n_ed_j12_j18_suppressed_flag": {
+          "id": "epic_n_ed_j12_j18_suppressed_flag",
+          "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+          "long_name": "Suppression flag for number of pneumonia admissions (J12-J18)",
+          "short_description": "Indicates whether the value was suppressed and imputed.",
+          "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions) and the count was imputed as 5; 0 otherwise. Note: despite the 'ed' in the variable name, epic_n_ed_j12_j18 counts hospital admissions with a J12-J18 diagnosis (Admissions data model), not ED encounters.",
+          "measure_type": "Binary",
+          "unit": "0/1",
           "time_resolution": "Month",
           "sources": [
             {
@@ -4241,8 +4673,8 @@
           "id": "suppressed_rsv_test",
           "short_name": "RSV Test Count Suppressed?",
           "long_name": "Suppression flag for RSV test encounter count",
-          "short_description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-          "long_description": "Binary indicator: 1 if the count of J12-J18 pneumonia encounters with RSV testing (epic_n_ed_j12_j18) was suppressed due to fewer than 10 cases, in which case the count is imputed as 5. Otherwise 0.",
+          "short_description": "Binary indicator: 1 if the J12-J18 admission count was suppressed (10 or fewer), 0 otherwise.",
+          "long_description": "Legacy flag kept for backward compatibility; identical to epic_n_ed_j12_j18_suppressed_flag. 1 if the count of J12-J18 pneumonia admissions (epic_n_ed_j12_j18) was suppressed by Epic Cosmos (10 or fewer), in which case the count is imputed as 5. Otherwise 0. Use the per-measure flags for the percent measures.",
           "measure_type": "binary",
           "time_resolution": "Month",
           "sources": [
@@ -4315,7 +4747,7 @@
           "short_name": "Percent tested",
           "long_name": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV",
           "short_description": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV.",
-          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+          "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number tested (10 or fewer), the value is left missing (not imputed). See epic_pct_j12_j18_tested_rsv_suppressed_flag.",
           "measure_type": "percent",
           "unit": "%",
           "time_resolution": "Month",
@@ -4329,7 +4761,7 @@
           "epic_cosmos": {
             "name": "Epic Cosmos",
             "url": "https://cosmos.epic.com/",
-            "date_accessed": 2025,
+            "date_accessed": 2026,
             "organization": "Epic Systems",
             "organization_url": "https://www.epic.com/",
             "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from over 300 million patients across more than 1,600 hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. The dataset includes emergency department visits, diagnoses, immunizations, laboratory results, and other clinical data. Due to privacy protections, counts fewer than 10 are suppressed and imputed. Coverage extends across all U.S. states and territories. Note that county-level and city-level stratifications could differ markedly in total sample size due to high levels of missingness of county data in some states.",
@@ -4357,20 +4789,20 @@
           "id": "_catalog"
         }
       },
-      "sha512": "7a5e245e355f6e20d3ccba873a6ac31106eeccc464238ff8af7ff7d9ff75fc23c56dbffb82f60025c479a1aa9c5da79f39afc3eb7cd95736021323a6d31e66bf"
+      "sha512": "9607bffd47c04880e7f30961c983d772cfc7f9b662da02632dea5b3ed178eb54e14c2183dc7d37cac2dd0dadbf4474f0e4f1a94e79f45404980e732da0fc5c99"
     }
   ],
   "change_report": {
     "monthly_tests.csv.gz": {
       "state": "changed",
       "variables": {
-        "time": {
+        "geography": {
           "status": "present",
           "same_type": true,
           "added_levels": [],
           "dropped_levels": []
         },
-        "geography": {
+        "time": {
           "status": "present",
           "same_type": true,
           "added_levels": [],
@@ -4382,7 +4814,11 @@
           "added_levels": [],
           "dropped_levels": []
         },
-        "epic_pct_rsv_pos_tests": {
+        "epic_n_ed_j12_j18": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_n_ed_j12_j18_suppressed_flag": {
           "status": "present",
           "same_type": true
         },
@@ -4390,7 +4826,15 @@
           "status": "present",
           "same_type": true
         },
-        "epic_n_ed_j12_j18": {
+        "epic_pct_j12_j18_tested_rsv_suppressed_flag": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_rsv_pos_tests": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_rsv_pos_tests_suppressed_flag": {
           "status": "present",
           "same_type": true
         },
@@ -4401,108 +4845,10 @@
       }
     },
     "no_geo.csv.gz": {
-      "state": "changed",
-      "variables": {
-        "time": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "age": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "geography": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "positive_rsv_tests_(%)": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "rsv_tests": {
-          "status": "present",
-          "same_type": true
-        },
-        "n_rsv_tests": {
-          "status": "present",
-          "same_type": true
-        }
-      }
+      "state": "unchanged"
     },
     "weekly.csv.gz": {
-      "state": "changed",
-      "variables": {
-        "geography": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "age": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "time": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": "2026-10-24",
-          "dropped_levels": []
-        },
-        "epic_n_rsv": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_n_covid": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_n_flu": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_n_all_encounters_weekly": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_pct_rsv": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_pct_flu": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_pct_covid": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_suppressed_flag_rsv": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_suppressed_flag_covid": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_suppressed_flag_flu": {
-          "status": "present",
-          "same_type": true
-        },
-        "epic_suppressed_flag_all_encounters_weekly": {
-          "status": "present",
-          "same_type": true
-        }
-      }
+      "state": "unchanged"
     }
   }
 }

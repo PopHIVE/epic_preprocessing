@@ -3,8 +3,9 @@
 Epic Cosmos SlicerDicer measures for respiratory infections: weekly emergency
 department encounters with an RSV, COVID-19 (U07.\*), or influenza (J09-J11) ED
 diagnosis, plus the all-cause ED encounter denominator, by state and age. A
-separate monthly RSV lab-testing export (`raw/rsv_tests.csv.xz`) feeds
-`standard/monthly_tests.csv.gz` and `standard/no_geo.csv.gz`.
+separate monthly RSV lab-testing crosstab (`raw/staging_rsv_tests_wide/`) feeds
+`standard/monthly_tests.csv.gz`; the legacy long-format export
+(`raw/rsv_tests.csv.xz`, Dec 2025, frozen) still feeds `standard/no_geo.csv.gz`.
 
 This is a dcf data source project, initialized with `dcf::dcf_add_source`.
 
@@ -18,10 +19,10 @@ dcf_process()  # run ingest.R
 | File | Grain | Contents |
 |---|---|---|
 | `standard/weekly.csv.gz` | `geography` x `age` x `time` | ED encounters for RSV, COVID, flu and all causes, with percentages and per-measure suppression flags |
-| `standard/monthly_tests.csv.gz` | `geography` x `age` x `time` | Monthly RSV test positivity among J12-J18 ED visits |
-| `standard/no_geo.csv.gz` | `age` x `time` | The raw RSV test export, standardized but without geography |
+| `standard/monthly_tests.csv.gz` | `geography` x `age` x `time` | Monthly J12-J18 pneumonia admissions, % tested for RSV, and % RSV positive, with per-measure suppression flags |
+| `standard/no_geo.csv.gz` | `age` x `time` | The legacy (Dec 2025) raw RSV test export, standardized; not updated |
 
-`time` is the Saturday ending each Sunday-Saturday Epic week. Partial weeks at
+For `weekly.csv.gz`, `time` is the Saturday ending each Sunday-Saturday Epic week. Partial weeks at
 the start and end of an export's date range are dropped, and the most recent
 weeks whose all-cause volume fell more than 50% below the prior four-week
 median are dropped as still-arriving data.
@@ -77,6 +78,39 @@ by matching row 15 against `ID_LABELS` in `ingest.R`, so State x Age and
 Age x State exports both parse; an unrecognized header **stops the run**.
 Outcome buckets are matched by keyword (RSV / COVID / flu / Total) in
 `process_wide_epic_file()`.
+
+## Monthly RSV tests (`monthly_tests.csv.gz`)
+
+`raw/staging_rsv_tests_wide/` holds the password-protected SlicerDicer crosstab
+for session **2887144**: "Number of Admissions and Percentage with (All) Lab
+Components: RSV tests and Percentage with (Abnormal) Lab Components: RSV
+positive tests by Age at Admission Range and State of Residence". Data model
+**Admissions**, population base **All Admissions**, filter Diagnosis (All):
+J12-J18. Columns: Measure x Year x Month; rows: Age at Admission (<5, 5-17,
+18-39, 40-64, 65+, Total) x State of Residence. Last export 2026-12-04, covering
+1/1/2018 - 10/31/2026.
+
+To update: re-run the session with the end date set to the last complete month,
+export to `.xlsx`, replace the file in `raw/staging_rsv_tests_wide/` (files are
+bound, so each month must appear once), and run the ingest. Layout is resolved
+from header rows via `TEST_DIM_LABELS`, `TEST_MEASURE_PATTERNS`, and
+`TEST_AGE_PATTERNS` in `ingest.R`; anything unrecognized stops the run.
+
+`time` is the last day of the month. Both percents use **all J12-J18
+admissions** as the denominator: `epic_pct_rsv_pos_tests` is the share of
+admissions with a positive RSV test, not test positivity among those tested
+(observed % positive never exceeds % tested; `ingest.R` asserts this).
+Suppression: admission counts of 10 or fewer are imputed as 5. Suppressed
+% tested and % positive cells are **deliberately left `NA`** (not imputed as
+`5 / admissions * 100`, the repo's default rule), matching the pre-2026 file;
+`ingest.R` asserts this, and `validate_dataset.Rmd` will report these as
+suppression-imputation FAILs, which is expected. Each measure
+has its own `*_suppressed_flag`; `suppressed_rsv_test` is a legacy copy of the
+admission-count flag. Despite its name, `epic_n_ed_j12_j18` counts admissions,
+not ED encounters. Before Dec 2026 this file was built from five merged
+long-format sessions with different population bases (ED vs admissions,
+all-cause vs J00-J22 vs J12-J18) and age groups; it now uses only the J12-J18
+admissions session.
 
 ## Notes and caveats
 

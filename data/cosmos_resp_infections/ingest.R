@@ -533,28 +533,214 @@ data <- lapply(files, function(file) {
 names(data) <- sub("\\..*", "", basename(files))
 
 # -----------------------------------------------------------------------------
-# 4. RSV test data (monthly)
+# 4. RSV test data (monthly) -- wide crosstab from raw/staging_rsv_tests_wide/
 # -----------------------------------------------------------------------------
-monthly_tests <- data[["rsv_tests"]] %>%
-  filter(!is.na(age))%>%
-  rename(
-    epic_pct_j12_j18_tested_rsv = rsv_tests ,
-    epic_pct_rsv_pos_tests ='positive_rsv_tests_(%)',
-    epic_n_ed_j12_j18 = n_rsv_tests
+# Session 2887144: Admissions data model, Population Base "All Admissions",
+# filter Diagnosis (All): J12-J18 (pneumonia). Layout:
+#   Row 11: measure labels (fill rightward)
+#   Row 12: year (fill rightward)
+#   Row 13: month abbreviation
+#   Row 14: row-dimension headers (Age at Admission, State of Residence)
+#   Row 15+: data (age fills down; state per row; "Total: ..." state rows are
+#            national totals for that age bucket)
+# Replaces the earlier long-format CSVs (raw/rsv_tests.csv.xz), which merged
+# five sessions with different population bases into one table.
+# Layout is resolved from the header rows; anything unrecognized stops the run.
 
-  ) %>%
+TEST_DIM_LABELS <- c(
+  "Age at Admission"   = "age",
+  "State of Residence" = "state_name"
+)
+TEST_MEASURE_PATTERNS <- c(
+  epic_n_ed_j12_j18           = "^Number of Admissions",
+  epic_pct_j12_j18_tested_rsv = "^Percentage with \\(All\\) Lab Components: RSV tests",
+  epic_pct_rsv_pos_tests      = "^Percentage with \\(Abnormal\\) Lab Components: RSV positive tests"
+)
+# Raw age bucket -> standard label (regex, matched in order)
+TEST_AGE_PATTERNS <- c(
+  "^Less than 5 years$"              = "<5 Years",
+  "^\\D*5 and < 18 years$"           = "5-17 Years",
+  "^\\D*18 and < 40 years$"          = "18-39 Years",
+  "^\\D*40 and < 65 years$"          = "40-64 Years",
+  "^65 years or more$"               = "65+ Years",
+  "^Total"                           = "Total"
+)
+
+read_rsv_test_crosstab <- function(file, password = NULL) {
+  message("Processing RSV test crosstab: ", basename(file))
+  load_file <- file
+  if (!is.null(password) && nzchar(password)) {
+    load_file <- tempfile(fileext = ".xlsx")
+    status <- system(sprintf(
+      'python -m msoffcrypto -p "%s" "%s" "%s"',
+      password, normalizePath(file, winslash = "/"), load_file
+    ))
+    if (status != 0) stop("Failed to decrypt: ", file)
+    on.exit(unlink(load_file), add = TRUE)
+  }
+  g <- openxlsx2::wb_to_df(
+    openxlsx2::wb_load(load_file), sheet = 1, col_names = FALSE,
+    skip_empty_rows = FALSE, skip_empty_cols = FALSE
+  )
+  g <- as.data.frame(lapply(g, function(x) {
+    x <- iconv(as.character(x), to = "UTF-8", sub = "")
+    x[is.na(x)] <- ""
+    trimws(x)
+  }), stringsAsFactors = FALSE)
+
+  # Locate the row-dimension header row by content
+  hdr <- which(g[[1]] %in% names(TEST_DIM_LABELS))[1]
+  if (is.na(hdr)) stop("Could not find row-dimension header row in ", basename(file))
+
+  # Session metadata: scan every non-blank key/value row above the header block
+  # (the block length varies between sessions, e.g. an extra "Measure" row) and
+  # normalize keys like "Population Criteria Filters: These criteria are..."
+  meta <- list(file = file, md5 = unname(tools::md5sum(file)),
+               date_processed = as.character(Sys.time()))
+  for (i in seq_len(hdr - 1)) {
+    key <- sub(":.*$", "", g[i, 1])
+    if (key != "" && g[i, 2] != "" && is.null(meta[[key]])) meta[[key]] <- g[i, 2]
+  }
+  if (is.null(meta[["Date of Export"]]) ||
+      is.na(as.Date(meta[["Date of Export"]], "%m/%d/%Y"))) {
+    stop("No parseable 'Date of Export' in the metadata block of ", basename(file),
+         call. = FALSE)
+  }
+  dim_raw <- unlist(g[hdr, 1:2], use.names = FALSE)
+  dims <- unname(TEST_DIM_LABELS[dim_raw])
+  if (any(is.na(dims)) || anyDuplicated(dims)) {
+    stop("Unrecognized row dimensions in ", basename(file), ": ",
+         paste(sprintf("'%s'", dim_raw), collapse = ", "),
+         ". Update TEST_DIM_LABELS in ingest.R.", call. = FALSE)
+  }
+
+  vc <- 3:ncol(g)
+  fill_right <- function(x) { x[x == ""] <- NA; zoo::na.locf(x, na.rm = FALSE) }
+  meas_raw <- fill_right(unlist(g[hdr - 3, vc]))
+  yr       <- fill_right(unlist(g[hdr - 2, vc]))
+  mo       <- unlist(g[hdr - 1, vc])
+
+  meas_std <- vapply(meas_raw, function(l) {
+    hit <- names(TEST_MEASURE_PATTERNS)[vapply(TEST_MEASURE_PATTERNS, grepl, logical(1), x = l)]
+    if (length(hit) != 1) {
+      stop("Unrecognized or ambiguous measure label '", l, "' in ", basename(file),
+           ". Update TEST_MEASURE_PATTERNS in ingest.R.", call. = FALSE)
+    }
+    hit
+  }, character(1), USE.NAMES = FALSE)
+  if (!all(mo %in% month.abb)) {
+    stop("Unexpected month header(s): ", paste(setdiff(mo, month.abb), collapse = ", "))
+  }
+
+  col_meta <- data.frame(
+    col = paste0("v", seq_along(vc)), measure = meas_std,
+    time = format(lubridate::ceiling_date(
+      as.Date(paste(yr, mo, "01"), format = "%Y %b %d"), "month") - 1, "%Y-%m-%d"),
+    stringsAsFactors = FALSE
+  )
+
+  body <- g[(hdr + 1):nrow(g), , drop = FALSE]
+  names(body) <- c(dims, col_meta$col)
+  body$age[body$age == ""] <- NA
+  body <- tidyr::fill(body, age, .direction = "down")
+  body <- body[body$state_name != "", , drop = FALSE]
+
+  long <- body %>%
+    pivot_longer(all_of(col_meta$col), names_to = "col", values_to = "val") %>%
+    left_join(col_meta, by = "col") %>%
+    select(-col) %>%
+    pivot_wider(names_from = measure, values_from = val)
+
+  list(data = long, metadata = meta)
+}
+
+test_files <- list.files("raw/staging_rsv_tests_wide", "\\.xlsx$", full.names = TRUE)
+if (length(test_files) == 0) stop("No RSV test exports found in raw/staging_rsv_tests_wide/")
+test_results <- lapply(test_files, read_rsv_test_crosstab, password = xlsx_password)
+jsonlite::write_json(lapply(test_results, `[[`, "metadata"),
+                     "raw/staging_rsv_tests_wide.json", auto_unbox = TRUE, pretty = TRUE)
+tests_raw <- bind_rows(lapply(test_results, `[[`, "data"))
+
+# --- Geography: US states + DC; "Total: ..." rows are national ---------------
+dropped_geo <- setdiff(unique(tests_raw$state_name[!grepl("^Total", tests_raw$state_name)]),
+                       c(state.name, "District of Columbia"))
+if (length(dropped_geo)) message("RSV tests: dropping non-US rows: ", paste(dropped_geo, collapse = ", "))
+
+# --- Age labels ---------------------------------------------------------------
+std_age <- function(a) {
+  out <- rep(NA_character_, length(a))
+  for (p in names(TEST_AGE_PATTERNS)) out[is.na(out) & grepl(p, a)] <- TEST_AGE_PATTERNS[[p]]
+  if (any(is.na(out))) {
+    stop("Unrecognized age bucket(s): ", paste(unique(a[is.na(out)]), collapse = "; "),
+         ". Update TEST_AGE_PATTERNS in ingest.R.", call. = FALSE)
+  }
+  out
+}
+
+pct_num <- function(x) suppressWarnings(as.numeric(na_if(gsub("[%,]", "", x), "-")))
+
+monthly_tests <- tests_raw %>%
+  mutate(geography_name = case_when(
+    grepl("^Total", state_name) ~ "United States",
+    state_name %in% c(state.name, "District of Columbia") ~ state_name,
+    TRUE ~ NA_character_
+  )) %>%
+  filter(!is.na(geography_name)) %>%
+  left_join(state_fips_lookup, by = "geography_name") %>%
   mutate(
-    suppressed_rsv_test =     if_else(epic_n_ed_j12_j18 == 5, 1, 0),
-
-    epic_pct_rsv_pos_tests = gsub('%','',epic_pct_rsv_pos_tests),
-    epic_pct_rsv_pos_tests = as.numeric(epic_pct_rsv_pos_tests),
-
-    epic_pct_j12_j18_tested_rsv = gsub('%','',epic_pct_j12_j18_tested_rsv),
-    epic_pct_j12_j18_tested_rsv = as.numeric(epic_pct_j12_j18_tested_rsv)
-
+    age = std_age(age),
+    # Rule 1: count -- "10 or fewer"/blank -> 5, flagged
+    epic_n_ed_j12_j18_suppressed_flag = if_else(
+      epic_n_ed_j12_j18 %in% c("", "10 or fewer"), 1L, 0L),
+    epic_n_ed_j12_j18 = if_else(
+      epic_n_ed_j12_j18_suppressed_flag == 1L, 5,
+      suppressWarnings(as.numeric(gsub(",", "", epic_n_ed_j12_j18)))),
+    epic_pct_j12_j18_tested_rsv = pct_num(epic_pct_j12_j18_tested_rsv),
+    epic_pct_rsv_pos_tests      = pct_num(epic_pct_rsv_pos_tests),
+    # Flags computed before imputation
+    epic_pct_j12_j18_tested_rsv_suppressed_flag = as.integer(is.na(epic_pct_j12_j18_tested_rsv)),
+    epic_pct_rsv_pos_tests_suppressed_flag      = as.integer(is.na(epic_pct_rsv_pos_tests)),
+    # Percents: suppressed cells are deliberately left NA (flag 1), not imputed.
+    # Both percents share the same denominator -- all J12-J18 admissions in the
+    # cell (SlicerDicer "Percentage with ... Lab Components" is a share of the
+    # population, not of those tested: observed % positive never exceeds
+    # % tested, and implied positive counts are all > 10).
+    # Legacy single flag kept for backward compatibility (= count flag)
+    suppressed_rsv_test = epic_n_ed_j12_j18_suppressed_flag
   ) %>%
-  dplyr::select(time, geography, age,epic_pct_rsv_pos_tests, epic_pct_j12_j18_tested_rsv,epic_n_ed_j12_j18, suppressed_rsv_test)
+  select(
+    geography, time, age,
+    epic_n_ed_j12_j18, epic_n_ed_j12_j18_suppressed_flag,
+    epic_pct_j12_j18_tested_rsv, epic_pct_j12_j18_tested_rsv_suppressed_flag,
+    epic_pct_rsv_pos_tests, epic_pct_rsv_pos_tests_suppressed_flag,
+    suppressed_rsv_test
+  ) %>%
+  arrange(geography, age, time)
 
+# --- Validation ---------------------------------------------------------------
+if (any(is.na(monthly_tests$geography))) stop("RSV tests: unmatched geography")
+if (anyDuplicated(monthly_tests[, c("geography", "time", "age")])) {
+  stop("RSV tests: duplicate geography/time/age rows -- overlapping staging exports?")
+}
+if (any(is.na(monthly_tests$epic_n_ed_j12_j18))) stop("RSV tests: NA count after imputation")
+for (m in c("epic_pct_j12_j18_tested_rsv", "epic_pct_rsv_pos_tests")) {
+  v <- monthly_tests[[m]]
+  f <- monthly_tests[[paste0(m, "_suppressed_flag")]]
+  if (any(is.na(v) & f == 0L)) stop(m, ": NA value with flag 0")
+  if (any(!is.na(v) & f == 1L)) stop(m, ": suppressed percent should be left NA")
+  if (any(v < 0 | v > 100, na.rm = TRUE)) stop(m, ": value outside [0, 100]")
+}
+# Positives are a subset of those tested (same admissions denominator)
+if (any(monthly_tests$epic_pct_rsv_pos_tests >
+        monthly_tests$epic_pct_j12_j18_tested_rsv + 1e-9, na.rm = TRUE)) {
+  stop("RSV tests: % positive exceeds % tested -- check the measure denominators")
+}
+for (m in c("epic_n_ed_j12_j18", "epic_pct_j12_j18_tested_rsv", "epic_pct_rsv_pos_tests")) {
+  f <- monthly_tests[[paste0(m, "_suppressed_flag")]]
+  message("RSV tests ", m, ": ", sum(f), " suppressed (",
+          sum(f == 1L & !is.na(monthly_tests[[m]])), " imputed, ",
+          sum(f == 1L & is.na(monthly_tests[[m]])), " left NA)")
+}
 
 vroom::vroom_write(
   monthly_tests,
@@ -574,6 +760,9 @@ process$vintages <- list(
     "flu",
     "rsv"
   )])),
-  no_geo.csv.gz = raw_vintages$rsv_tests
+  no_geo.csv.gz = raw_vintages$rsv_tests,
+  monthly_tests.csv.gz = max(vapply(test_results, function(r) {
+    as.character(as.Date(r$metadata[["Date of Export"]], "%m/%d/%Y"))
+  }, character(1)))
 )
 dcf::dcf_process_record(updated = process)
