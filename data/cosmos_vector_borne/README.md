@@ -45,15 +45,17 @@ annual aggregates for those. The trailing partial month is dropped.
 SlicerDicer session `2863670`, "Number of Lab Component Results and n west nile tests and
 n babesia and n RMSF tests and n malaria tests and n dengue tests by State of Residence":
 data model `Lab Component Results`, population base `All Lab Component Results`, criteria
-`Country of Care = United States of America`. States are rows, and each measure
-(`Number of Lab Component Results` as the denominator, `n west nile tests`, `n babesia`,
-`n RMSF tests`, `n malaria tests`, `n dengue tests`) spans one column per month, grouped by
-year. The `n babesia` label is assumed to be babesia tests.
+`Country of Care = United States of America`. The export must have **Year, Month and State
+of Residence as row dimensions** (same layout as the new-cases export) with one column per
+measure (`Number of Lab Component Results` as the denominator, `n west nile tests`,
+`n babesia`, `n RMSF tests`, `n malaria tests`, `n dengue tests`). Re-export with Month and
+State on rows; an export grouped by country (no states) fails the ingest. The `n babesia`
+label is assumed to be babesia tests. The current file is the 2026-12-07 re-export (data
+through 2026-10-31).
 
-- Row 11 holds the measure label (first column of each group only, so it is carried
-  forward), row 12 the year, row 13 the month; row 14 is `State of Residence`. The ingest
-  `stop()`s on any unrecognized measure label.
-- The trailing partial month is dropped with a `message()`.
+- Row 11 holds the measure labels, row 12 the `Year` / `Month` / `State of Residence`
+  dimension labels. The ingest `stop()`s on any unrecognized measure label.
+- A trailing partial month, if any, is dropped with a `message()`.
 - Values count **lab component results**, not patients, and `epic_pct_tests_*` is the
   percent of **all** lab component results (any test), not a positivity rate.
 

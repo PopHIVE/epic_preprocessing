@@ -5,37 +5,11 @@
     {
       "path": "ingest.R",
       "manual": false,
-      "last_run": "2026-10-28 15:38:10",
+      "last_run": "2026-12-07 13:06:18",
       "frequency": 0,
-      "run_time": 1.8,
+      "run_time": 2.97,
       "last_status": {
-        "log": [
-          "",
-          "Attaching package: 'dplyr'",
-          "",
-          "The following objects are masked from 'package:stats':",
-          "",
-          "    filter, lag",
-          "",
-          "The following objects are masked from 'package:base':",
-          "",
-          "    intersect, setdiff, setequal, union",
-          "",
-          "",
-          "Attaching package: 'lubridate'",
-          "",
-          "The following objects are masked from 'package:base':",
-          "",
-          "    date, intersect, setdiff, union",
-          "",
-          "== West Nile by age export: Patients_Crosstab_2026-10-28T14_34_22.xlsx",
-          "Dropping 212 'None of the above' diagnosis row(s)",
-          "Dropped 12 non-US / catch-all row(s) (state of residence: None of the above)",
-          "  epic_west_nile_new_total_suppressed_flag: 89 suppressed/imputed",
-          "  epic_west_nile_new_neuroinvasive_suppressed_flag: 126 suppressed/imputed",
-          "  epic_west_nile_new_non_neuroinvasive_suppressed_flag: 109 suppressed/imputed",
-          "Standardized 208 rows | 52 geographies | 4 age groups | time 2022-12-31"
-        ],
+        "log": ["", "Attaching package: 'dplyr'", "", "The following objects are masked from 'package:stats':", "", "    filter, lag", "", "The following objects are masked from 'package:base':", "", "    intersect, setdiff, setequal, union", "", "", "Attaching package: 'lubridate'", "", "The following objects are masked from 'package:base':", "", "    date, intersect, setdiff, union", "", "== New-cases export: Patients_Crosstab_2026-12-07T10_18_13.xlsx", "Measure columns found: babesiosis, malaria, rmsf, west_nile, dengue, n_patients, lyme", "Dropped 522 non-US / catch-all row(s) (state of residence: British Columbia, New Brunswick, None of the above, Nova Scotia, Ontario, Palau, Puerto Rico, Quebec, Virgin Islands)", "Standardized 3016 rows | 52 geographies | 2022-01-31 to 2026-10-31", "  epic_lyme_suppressed_flag: 2399 suppressed/imputed", "  epic_babesiosis_suppressed_flag: 2947 suppressed/imputed", "  epic_malaria_suppressed_flag: 791 suppressed/imputed", "  epic_rmsf_suppressed_flag: 1079 suppressed/imputed", "  epic_west_nile_suppressed_flag: 839 suppressed/imputed", "  epic_dengue_suppressed_flag: 1676 suppressed/imputed", "  epic_n_patients_suppressed_flag: 141 suppressed/imputed"],
         "success": true
       }
     }
@@ -44,12 +18,8 @@
   "check_results": [],
   "standalone": false,
   "lab_state": {
-    "files": "raw/staging/lab_tests/Lab Component Results_Crosstab_2026-10-05T12_11_11.xlsx",
-    "hashes": "2f6f93a4faa95524166a30a8a74c87cb"
-  },
-  "new_cases_state": {
-    "files": "raw/staging/new_cases/Patients_Crosstab_2026-10-05T12_12_31.xlsx",
-    "hashes": "865141fa901a0e72c18bfa82c2cb68c0"
+    "files": "raw/staging/lab_tests/Lab Component Results_Crosstab_2026-12-07T12_04_39.xlsx",
+    "hashes": "906c0afb7be70f7ae0b40928565401e7"
   },
   "wnv_age_state": {
     "age": {
@@ -62,9 +32,13 @@
     }
   },
   "standard_state": {
-    "./data/cosmos_vector_borne/measure_info.json": "482a638c5ba190dffb9eef99083086d0",
-    "./data/cosmos_vector_borne/standard/data_lab_tests.csv.gz": "f637f8fecd06ce2162317536f9aac14c",
-    "./data/cosmos_vector_borne/standard/data_new_cases.csv.gz": "1e0a995efd06d791414b41716568e760",
-    "./data/cosmos_vector_borne/standard/data_west_nile_age.csv.gz": "a38d546df5d98f593582ab47930ed786"
+    "./data/cosmos_vector_borne/measure_info.json": "fca7f49770bbe09a52389fb99f92fe2b",
+    "./data/cosmos_vector_borne/standard/data_lab_tests.csv.gz": "30fb0e5a695489ba3f9fafb920fdf992",
+    "./data/cosmos_vector_borne/standard/data_new_cases.csv.gz": "dcfbe9b64a55c79adf73111dcc4ece55",
+    "./data/cosmos_vector_borne/standard/data_west_nile_age.csv.gz": "c8320a3b6b168493269edd28771ad760"
+  },
+  "new_cases_state": {
+    "files": "raw/staging/new_cases/Patients_Crosstab_2026-12-07T10_18_13.xlsx",
+    "hashes": "f257911787f3e642419c6574fc61f2ee"
   }
 }

@@ -37,13 +37,10 @@
 #           Year and Month are merged cells - blank until the next value, so
 #           both must be filled down. State of Residence is present on every
 #           row (never blank).
-# Raw layout of the lab export:
-#   1-8   : session metadata
-#   11    : measure labels, only on the first column of each measure group
-#   12    : year (first column of each year within a measure group)
-#   13    : month of each column (last one is the partial month)
-#   14    : A: State of Residence
-#   15+   : one row per state, plus "None of the above" and "Total"
+# Raw layout of the lab export (Dec 2026 re-export): identical to the new-cases
+# layout above (Year > Month > State rows, one column per measure, read by
+# standardize_monthly()). Earlier exports had states as rows and one column per
+# month grouped by measure/year; that layout is no longer parsed.
 #
 # Output (PopHIVE wide format):
 #   index   : geography (FIPS string, "00" = national), time
@@ -260,8 +257,8 @@ long_to_wide <- function(data_long) {
 
 # Read one monthly crosstab and return the standardized wide data with plain
 # disease names (epic_n_<dz>, epic_pct_<dz>, epic_<dz>_suppressed_flag).
-standardize_monthly <- function(file, patterns) {
-  disease_keys <- setdiff(names(patterns), "n_patients")
+standardize_monthly <- function(file, patterns, denom_key = "n_patients") {
+  disease_keys <- setdiff(names(patterns), denom_key)
   grid <- read_epic_grid(file, xlsx_password)
 
   # Locate and validate header rows (fails loudly if the session drifts)
@@ -342,17 +339,21 @@ standardize_monthly <- function(file, patterns) {
       value = unsuppress_count(raw_value)
     )
 
-  data_clean <- long_to_wide(data_long) %>%
-    rename(epic_n_patients = epic_n_n_patients)
+  # Denominator column: epic_n_patients / epic_n_lab_results (long_to_wide()
+  # names it epic_n_<key>, i.e. with a doubled "n_", so rename it)
+  denom <- paste0("epic_", denom_key)
+  denom_flag <- paste0(denom, "_suppressed_flag")
+  data_clean <- long_to_wide(data_long)
+  names(data_clean)[names(data_clean) == paste0("epic_n_", denom_key)] <- denom
 
   # When the denominator itself was suppressed it has already been imputed to
   # 5, so 5/5*100 would assert a meaningless 100% - leave those cells NA, as
-  # in cosmos_gas/cosmos_concussions; epic_n_patients_suppressed_flag marks them.
+  # in cosmos_gas/cosmos_concussions; the denominator's flag marks them.
   for (dz in disease_keys) {
     data_clean[[paste0("epic_pct_", dz)]] <- if_else(
-      data_clean$epic_n_patients_suppressed_flag == 1L | data_clean$epic_n_patients == 0,
+      data_clean[[denom_flag]] == 1L | data_clean[[denom]] == 0,
       NA_real_,
-      data_clean[[paste0("epic_n_", dz)]] / data_clean$epic_n_patients * 100
+      data_clean[[paste0("epic_n_", dz)]] / data_clean[[denom]] * 100
     )
   }
 
@@ -364,11 +365,11 @@ standardize_monthly <- function(file, patterns) {
     select(
       geography, time,
       all_of(measure_cols),
-      epic_n_patients, epic_n_patients_suppressed_flag
+      all_of(c(denom, denom_flag))
     ) %>%
     arrange(geography, time)
 
-  validate_wide(data_clean, disease_keys, denom = "epic_n_patients", monthly = TRUE)
+  validate_wide(data_clean, disease_keys, denom = denom, monthly = TRUE)
   data_clean
 }
 
@@ -442,98 +443,12 @@ lab_state <- get_staging_state("raw/staging/lab_tests", "lab component results c
 if (!identical(process$lab_state, lab_state)) {
   message("== Lab-tests export: ", basename(lab_state$files))
   lab_keys <- setdiff(names(LAB_PATTERNS), "n_lab_results")
-  grid <- read_epic_grid(lab_state$files[[1]], xlsx_password)
 
-  # Header rows: four-level crosstab, states are rows. Row 11 holds the measure
-  # label (only on the first column of each measure group), row 12 the year
-  # (first column of each year within a group), row 13 the month of each
-  # column, row 14 "State of Residence". Measure and year labels are carried
-  # forward across the columns they span. The trailing partial month (e.g.
-  # "Sep 1 - Sep 8") is dropped.
-  dim_label_row <- which(grid[[1]] == "State of Residence")
-  if (length(dim_label_row) != 1) {
-    stop("Could not find exactly one 'State of Residence' row-label row; export layout changed.")
-  }
-  month_row <- dim_label_row - 1L
-  year_row <- dim_label_row - 2L
-  measure_label_row <- dim_label_row - 3L
-  data_start <- dim_label_row + 1L
-  if (ncol(grid) < 3) stop("Unexpected export width (", ncol(grid), " columns); expected state plus value columns.")
-
-  value_col_idx <- 2:ncol(grid)
-  carry <- function(row) {
-    x <- na_if(trimws(as.character(unlist(grid[row, value_col_idx]))), "")
-    if (is.na(x[[1]])) stop("First value column has no label on row ", row, "; export layout changed.")
-    fill(data.frame(v = x), v, .direction = "down")$v
-  }
-  measure_keys <- match_measure_labels(carry(measure_label_row), LAB_PATTERNS)
-  missing_measures <- setdiff(names(LAB_PATTERNS), measure_keys)
-  if (length(missing_measures) > 0) {
-    stop("Expected measure(s) not found in export: ", paste(missing_measures, collapse = ", "))
-  }
-  year_raw <- carry(year_row)
-  if (!all(grepl("^\\d{4}$", year_raw))) stop("Unexpected year label(s) on row ", year_row, ": ",
-                                              paste(setdiff(unique(year_raw), grep("^\\d{4}$", year_raw, value = TRUE)), collapse = ", "))
-  month_raw <- trimws(as.character(unlist(grid[month_row, value_col_idx])))
-  is_full_month <- grepl("^[A-Za-z]{3}$", month_raw)
-  if (!any(is_full_month)) stop("No full-month columns found on row ", month_row, "; export layout changed.")
-  message(
-    "Dropping ", sum(!is_full_month), " column(s) from partial period(s): ",
-    paste(unique(month_raw[!is_full_month]), collapse = ", ")
-  )
-  month_end <- ceiling_date(as.Date(paste(year_raw, month_raw, "01"), format = "%Y %b %d"), "month") - days(1)
-  col_meta <- data.frame(
-    col_idx = value_col_idx, measure = measure_keys,
-    time = ifelse(is_full_month, format(month_end, "%Y-%m-%d"), NA_character_),
-    stringsAsFactors = FALSE
-  ) %>% filter(!is.na(time))
-  message("Measure columns found: ", paste(unique(measure_keys), collapse = ", "),
-          " | months: ", min(col_meta$time), " to ", max(col_meta$time))
-
-  data_raw <- grid[data_start:nrow(grid), , drop = FALSE]
-  colnames(data_raw)[1] <- "state_name"
-  colnames(data_raw)[value_col_idx] <- as.character(value_col_idx)
-  data_raw <- data_raw %>%
-    mutate(state_name = na_if(trimws(iconv(state_name, to = "UTF-8", sub = "")), "")) %>%
-    filter(!is.na(state_name))
-
-  data_raw <- attach_geography(data_raw)
-
-  data_long <- data_raw %>%
-    select(geography, all_of(as.character(col_meta$col_idx))) %>%
-    pivot_longer(cols = -geography, names_to = "col_idx", values_to = "raw_value") %>%
-    mutate(col_idx = as.integer(col_idx)) %>%
-    left_join(col_meta, by = "col_idx") %>%
-    select(-col_idx) %>%
-    mutate(
-      suppressed = as.integer(is_suppressed_count(raw_value)),
-      value = unsuppress_count(raw_value)
-    )
-
-  data_lab <- long_to_wide(data_long) %>%
-    rename(epic_n_lab_results = epic_n_n_lab_results)
-
-  # Percent of all lab component results; NA where the denominator was
-  # suppressed (see standardize_monthly).
-  for (dz in lab_keys) {
-    data_lab[[paste0("epic_pct_", dz)]] <- if_else(
-      data_lab$epic_n_lab_results_suppressed_flag == 1L | data_lab$epic_n_lab_results == 0,
-      NA_real_,
-      data_lab[[paste0("epic_n_", dz)]] / data_lab$epic_n_lab_results * 100
-    )
-  }
-
-  measure_cols <- unlist(lapply(lab_keys, function(dz) {
-    c(paste0("epic_n_", dz), paste0("epic_pct_", dz), paste0("epic_", dz, "_suppressed_flag"))
-  }))
-  data_lab <- data_lab %>%
-    select(geography, time, all_of(measure_cols),
-           epic_n_lab_results, epic_n_lab_results_suppressed_flag) %>%
-    arrange(geography, time)
-
-  validate_wide(data_lab, lab_keys, denom = "epic_n_lab_results", monthly = TRUE)
+  # Same Year > Month > State row layout as the new-cases export, with one
+  # column per test (and the all-lab-results denominator). Percents are shares
+  # of all lab component results; NA where the denominator was suppressed.
+  data_lab <- standardize_monthly(lab_state$files[[1]], LAB_PATTERNS, denom_key = "n_lab_results")
   report_monthly(data_lab, lab_keys, "epic_n_lab_results")
-
   # Rename disease columns to the `tests_` infix
   for (dz in lab_keys) {
     names(data_lab)[names(data_lab) == paste0("epic_n_", dz)] <- paste0("epic_n_tests_", dz)
