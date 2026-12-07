@@ -17,14 +17,13 @@
 #   1-9   : session metadata
 #   12    : "Age at Time of Visit" column-group header (cols E:end, filled right)
 #   13    : "Evaluated Sex" sub-header (Female / Male / Ambiguous / Total per age group)
-#   14    : row-dimension labels (A: State of Residence, B: ED Diagnoses,
-#           C: Year, D: Month)
-#   15+   : data rows, stacked as 52 state blocks of 108 rows each:
-#             - rows 1-54 of a block: ED Diagnoses = Concussion, one row per
-#               month (Jan 2022 - Jun 2026)
-#             - rows 55-108: ED Diagnoses = Total, same 54 months
-#           State, diagnosis, and year are merged cells - blank until the next
-#           value, so they must be filled down.
+#   14    : row-dimension labels in A:D. The ORDER varies between sessions and
+#           is resolved from the labels: Dec 2026 export is ED Diagnoses >
+#           Year > Month > State of Residence (earlier: State > Diagnoses >
+#           Year > Month)
+#   15+   : data rows, one per diagnosis (Concussion, Total) x month x state.
+#           Outer dimensions are merged cells - blank until the next value,
+#           so diagnosis/year/month are filled down.
 #
 # Output (PopHIVE wide format, standard/data.csv.gz):
 #   index   : geography (FIPS string, "00" = national), time, age, sex
@@ -145,18 +144,25 @@ if (!identical(process$raw_state, current_state)) {
   # ---------------------------------------------------------------------------
   # 3. Locate and validate header rows (fails loudly if the session drifts)
   # ---------------------------------------------------------------------------
-  dim_label_row <- which(grid[[1]] == "State of Residence")
+  # The four row dimensions (A:D) can be reordered between sessions (older
+  # exports: State > Dx > Year > Month; current: Dx > Year > Month > State), so
+  # find the label row by content and map columns by their labels.
+  ROW_DIM_LABELS <- c(
+    "State of Residence" = "state_name", "ED Diagnoses" = "diagnosis",
+    "Year" = "year", "Month" = "month"
+  )
+  dim_label_row <- which(grid[[1]] %in% names(ROW_DIM_LABELS) & grid[[2]] %in% names(ROW_DIM_LABELS))
   if (length(dim_label_row) != 1) {
-    stop("Could not find exactly one 'State of Residence' row-label row; export layout changed.")
+    stop("Could not find exactly one row-dimension label row (", paste(names(ROW_DIM_LABELS), collapse = ", "),
+         "); export layout changed.")
   }
-  if (!identical(grid[[2]][[dim_label_row]], "ED Diagnoses")) {
-    stop("Expected column B row-dimension label 'ED Diagnoses' on row ", dim_label_row,
+  row_dim_raw <- trimws(as.character(unlist(grid[dim_label_row, 1:4])))
+  if (!setequal(row_dim_raw, names(ROW_DIM_LABELS)) || anyDuplicated(row_dim_raw)) {
+    stop("Expected row-dimension labels ", paste(names(ROW_DIM_LABELS), collapse = ", "),
+         " in columns A:D on row ", dim_label_row, " but found: ", paste(row_dim_raw, collapse = ", "),
          "; export layout changed.")
   }
-  if (!identical(grid[[3]][[dim_label_row]], "Year") || !identical(grid[[4]][[dim_label_row]], "Month")) {
-    stop("Expected columns C/D row-dimension labels 'Year'/'Month' on row ", dim_label_row,
-         "; export layout changed.")
-  }
+  row_dim_names <- unname(ROW_DIM_LABELS[row_dim_raw])
 
   age_row <- dim_label_row - 2L
   sex_row <- dim_label_row - 1L
@@ -223,7 +229,7 @@ if (!identical(process$raw_state, current_state)) {
   # 4. Data rows: fill down merged state/diagnosis/year cells
   # ---------------------------------------------------------------------------
   data_raw <- grid[data_start:nrow(grid), , drop = FALSE]
-  colnames(data_raw)[1:4] <- c("state_name", "diagnosis", "year", "month")
+  colnames(data_raw)[1:4] <- row_dim_names
   colnames(data_raw)[value_col_idx] <- as.character(value_col_idx)
 
   data_raw <- data_raw %>%
@@ -236,7 +242,13 @@ if (!identical(process$raw_state, current_state)) {
       year       = na_if(trimws(year), ""),
       month      = na_if(trimws(month), "")
     ) %>%
-    fill(state_name, diagnosis, year, .direction = "down") %>%
+    # Merged cells: diagnosis/year/month are blank until the next value; state
+    # (the innermost dimension in the current layout) is on every row, so rows
+    # without one are padding/footer.
+    fill(all_of(setdiff(
+      row_dim_names, if (row_dim_names[4] == "state_name") "state_name" else character()
+    )), .direction = "down") %>%
+    filter(!is.na(state_name)) %>%
     mutate(
       diagnosis = case_when(
         grepl("^Total", diagnosis) ~ "Total",
@@ -244,6 +256,14 @@ if (!identical(process$raw_state, current_state)) {
         TRUE ~ diagnosis
       )
     )
+
+  # Layout-drift guard: every state/diagnosis block must have the same number of
+  # rows (one per period), otherwise a dimension was mis-filled or dropped.
+  block_rows <- data_raw %>% count(state_name, diagnosis) %>% pull(n)
+  if (length(unique(block_rows)) != 1L) {
+    stop("State/diagnosis blocks have unequal row counts (",
+         paste(sort(unique(block_rows)), collapse = ", "), "); export layout changed.")
+  }
 
   unrecognized_dx <- setdiff(unique(data_raw$diagnosis), c("Concussion", "Total"))
   if (length(unrecognized_dx) > 0) {

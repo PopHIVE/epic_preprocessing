@@ -8,8 +8,8 @@
   "type": "source",
   "name": "cosmos_birth_vaccines",
   "standard_state": {
-    "./data/cosmos_birth_vaccines/measure_info.json": "f0c01ee178c6c90e39acecdafe1ec6d9",
-    "./data/cosmos_birth_vaccines/standard/data.csv.gz": "dd3cbf3b5dfe032616ad4c3809c2d0fc",
-    "./data/cosmos_birth_vaccines/standard/data_cpt_birth.csv.gz": "e1adf7a8142df4757f2753a24ee4fe22"
+    "./data/cosmos_birth_vaccines/measure_info.json": "ee96e23d92b156be5cef1871fcb8fbb4",
+    "./data/cosmos_birth_vaccines/standard/data.csv.gz": "4b27828687cd07a607eec4d784a346d9",
+    "./data/cosmos_birth_vaccines/standard/data_cpt_birth.csv.gz": "07a70d92117c26856627e202c0a86c1b"
   }
 }

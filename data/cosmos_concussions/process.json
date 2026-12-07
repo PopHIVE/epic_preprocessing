@@ -5,11 +5,11 @@
     {
       "path": "ingest.R",
       "manual": false,
-      "last_run": "2026-08-27 09:47:43",
+      "last_run": "2026-12-07 11:34:30",
       "frequency": 0,
-      "run_time": 0.53,
+      "run_time": 7.07,
       "last_status": {
-        "log": ["", "Attaching package: 'dplyr'", "", "The following objects are masked from 'package:stats':", "", "    filter, lag", "", "The following objects are masked from 'package:base':", "", "    intersect, setdiff, setequal, union", "", "", "Attaching package: 'lubridate'", "", "The following objects are masked from 'package:base':", "", "    date, intersect, setdiff, union", ""],
+        "log": ["", "Attaching package: 'dplyr'", "", "The following objects are masked from 'package:stats':", "", "    filter, lag", "", "The following objects are masked from 'package:base':", "", "    intersect, setdiff, setequal, union", "", "", "Attaching package: 'lubridate'", "", "The following objects are masked from 'package:base':", "", "    date, intersect, setdiff, union", "", "Dropped 116 non-US / catch-all row(s) (state of residence: None of the above)", "Standardized 88740 rows | 51 geographies | 2022-01-31 to 2026-10-31", "  epic_n_concussion_suppressed_flag: 74104 suppressed/imputed (covers epic_n_concussion and epic_pct_concussion)", "  epic_n_ed_encounters_suppressed_flag: 3 suppressed/imputed, 3 percent cells left NA"],
         "success": true
       }
     }
@@ -17,12 +17,12 @@
   "checked": "",
   "check_results": [],
   "standalone": false,
-  "raw_state": {
-    "files": "raw/staging/ED Encounters_Crosstab_2026-08-27T08_42_12.xlsx",
-    "hashes": "44be5e1790ce58e039bfcb0e830779c0"
-  },
   "standard_state": {
-    "../cosmos_concussions/measure_info.json": "98e7a2213ed7f7abf62864728553c735",
-    "../cosmos_concussions/standard/data.csv.gz": "50fb073e4305f2f3f8c0cdc54a56b73f"
+    "./data/cosmos_concussions/measure_info.json": "ce4187866c5315391a43fa5160ca6c96",
+    "./data/cosmos_concussions/standard/data.csv.gz": "1aadbd2a96287857dce00bfffa8559c4"
+  },
+  "raw_state": {
+    "files": "raw/staging/ED Encounters_Crosstab_2026-12-07T10_31_57.xlsx",
+    "hashes": "5b631fba920c319a5706d5c0e58c5de4"
   }
 }
