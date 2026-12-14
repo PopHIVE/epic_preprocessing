@@ -369,13 +369,14 @@ process_diarrhea_wide <- function(file, granularity, password = NULL) {
     left_join(col_meta, by = "col_idx")
 
   # Norovirus and rotavirus buckets were added to this crosstab in the 2026-09
-  # export. They are recognized by ED_OUTCOME_PATTERNS (so an unrecognized-
-  # bucket error isn't raised), but not yet surfaced as standard measures --
-  # drop them here rather than adding them to build_standard_table.
-  n_dropped <- sum(data_long$outcome %in% c("norovirus", "rotavirus"))
+  # export. Rotavirus is released as a standard measure (2026-12); norovirus
+  # is still recognized by ED_OUTCOME_PATTERNS (so an unrecognized-bucket
+  # error isn't raised) but not yet surfaced -- drop it here rather than
+  # adding it to build_standard_table.
+  n_dropped <- sum(data_long$outcome == "norovirus")
   if (n_dropped > 0) {
-    message("  Dropping ", n_dropped, " row(s) from unreleased norovirus/rotavirus buckets")
-    data_long <- data_long %>% filter(!outcome %in% c("norovirus", "rotavirus"))
+    message("  Dropping ", n_dropped, " row(s) from unreleased norovirus bucket")
+    data_long <- data_long %>% filter(outcome != "norovirus")
   }
 
   if (granularity == "week") {
@@ -436,11 +437,13 @@ build_standard_table <- function(data_long, suffix) {
     rename(
       n_diarrhea = diarrhea,
       n_vomiting = vomiting,
+      n_rotavirus = rotavirus,
       !!paste0("n_all_encounters_", suffix) := all_encounters
     ) %>%
     mutate(
       pct_diarrhea = 100 * n_diarrhea / .data[[paste0("n_all_encounters_", suffix)]],
-      pct_vomiting = 100 * n_vomiting / .data[[paste0("n_all_encounters_", suffix)]]
+      pct_vomiting = 100 * n_vomiting / .data[[paste0("n_all_encounters_", suffix)]],
+      pct_rotavirus = 100 * n_rotavirus / .data[[paste0("n_all_encounters_", suffix)]]
     ) %>%
     rename(!!paste0("suppressed_flag_all_encounters_", suffix) := suppressed_flag_all_encounters) %>%
     rename_with(~ paste0("epic_", .x), .cols = -c(geography, time, age)) %>%
@@ -461,18 +464,22 @@ weekly_standard_ed <- weekly_standard %>%
   rename(
     epic_n_ed_diarrhea = epic_n_diarrhea,
     epic_n_ed_vomiting = epic_n_vomiting,
+    epic_n_ed_rotavirus = epic_n_rotavirus,
     epic_n_ed_encounters_weekly = epic_n_all_encounters_weekly,
     epic_pct_ed_diarrhea = epic_pct_diarrhea,
     epic_pct_ed_vomiting = epic_pct_vomiting,
+    epic_pct_ed_rotavirus = epic_pct_rotavirus,
     epic_suppressed_flag_ed_diarrhea = epic_suppressed_flag_diarrhea,
     epic_suppressed_flag_ed_vomiting = epic_suppressed_flag_vomiting,
+    epic_suppressed_flag_ed_rotavirus = epic_suppressed_flag_rotavirus,
     epic_suppressed_flag_ed_encounters_weekly = epic_suppressed_flag_all_encounters_weekly
   ) %>%
   select(
     geography, age, time,
-    epic_n_ed_diarrhea, epic_n_ed_vomiting, epic_n_ed_encounters_weekly,
-    epic_pct_ed_diarrhea, epic_pct_ed_vomiting,
+    epic_n_ed_diarrhea, epic_n_ed_vomiting, epic_n_ed_rotavirus, epic_n_ed_encounters_weekly,
+    epic_pct_ed_diarrhea, epic_pct_ed_vomiting, epic_pct_ed_rotavirus,
     epic_suppressed_flag_ed_diarrhea, epic_suppressed_flag_ed_vomiting,
+    epic_suppressed_flag_ed_rotavirus,
     epic_suppressed_flag_ed_encounters_weekly
   ) %>%
   arrange(geography, age, time) %>%

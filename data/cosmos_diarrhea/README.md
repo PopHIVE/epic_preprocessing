@@ -1,8 +1,8 @@
 # cosmos_diarrhea
 
 Epic Cosmos SlicerDicer measures for acute gastrointestinal illness: all-cause
-diarrhea (ICD-10-CM A00-A09, R19.7), nausea and vomiting (ICD-10-CM R11.\*), and
-cyclospora lab testing, weekly by state and (where available) age.
+diarrhea (ICD-10-CM A00-A09, R19.7), nausea and vomiting (ICD-10-CM R11.\*),
+rotaviral enteritis (ICD-10-CM A08.0), and cyclospora lab testing, weekly by state and (where available) age.
 
 This is a dcf data source project, initialized with `dcf::dcf_add_source`.
 
@@ -15,7 +15,7 @@ dcf_process()  # run ingest.R
 
 | File | Grain | Contents |
 |---|---|---|
-| `standard/data_weekly.csv.gz` | `geography` x `age` x `time` | ED encounters (diarrhea, nausea/vomiting, all-cause denominator) full-joined with all-encounter-type diarrhea and its denominator |
+| `standard/data_weekly.csv.gz` | `geography` x `age` x `time` | ED encounters (diarrhea, nausea/vomiting, rotavirus, all-cause denominator) full-joined with all-encounter-type diarrhea and its denominator |
 | `standard/weekly_tests.csv.gz` | `geography` x `time` | Cyclospora tests performed and positives, plus the all-ages diarrhea and total-encounter counts |
 
 `time` is the Saturday ending each Sunday-Saturday Epic week. Partial weeks at
@@ -29,7 +29,7 @@ range, export date) that produced the current `standard/` files.
 
 | Folder | Session | Rows | Columns |
 |---|---|---|---|
-| `raw/staging_diarrhea_wide/` | 2869731 — "Number of ED Encounters by ED Diagnoses and Age at Time of Visit Range and State of Residence" (last export 2026-10-23) | Year, Week, State of Residence (any order; resolved by header label) | ED Diagnoses buckets (all-cause diarrhea A00-09 R19.7; Nausea and vomiting R11.\*; norovirus A08.11 and rotavirus A08.0, parsed but not yet released; Total) x Age at Time of Visit |
+| `raw/staging_diarrhea_wide/` | 2889282 — "Number of ED Encounters by ED Diagnoses and Age at Time of Visit Range and State of Residence" (last export 2026-12-14) | Year, Week, State of Residence (any order; resolved by header label) | ED Diagnoses buckets (all-cause diarrhea A00-09 R19.7; Nausea and vomiting R11.\*; rotavirus A08.0; norovirus A08.11, parsed but not yet released; Total) x Age at Time of Visit |
 | `raw/staging_diarrhea_all_encounters_weekly_wide/` | All encounter types, diarrhea | Year, Week, State of Residence | diarrhea; None of the above (dropped); Total x age |
 | `raw/staging_cyclospora_weekly_wide/` | Cyclospora lab components | Year, Week, Abnormal Lab Components, State of Residence | cyclospora tests; Total |
 
@@ -81,7 +81,11 @@ label handling in `process_diarrhea_all_encounters_weekly_wide()` and
 - **Overlapping diagnosis buckets.** The diarrhea (A00-A09, R19.7) and nausea/
   vomiting (R11.\*) buckets are not mutually exclusive — an encounter with both
   diagnoses is counted in both — so `epic_n_ed_diarrhea` and
-  `epic_n_ed_vomiting` (and their percentages) must not be summed.
+  `epic_n_ed_vomiting` (and their percentages) must not be summed. Rotaviral
+  enteritis (A08.0) lies inside the diarrhea range, so `epic_n_ed_rotavirus` is
+  a subset of `epic_n_ed_diarrhea`. It is a rare coded diagnosis: most
+  state/age/week cells are suppressed, so state-level rotavirus values are
+  mostly the imputed 5 — use the flag.
 - **ED vs all encounter types.** `epic_*_ed_*` columns are restricted to
   emergency department encounters; `epic_n_all_diarrhea` and
   `epic_n_encounters_total_weekly` cover encounters of any type. The `ed_`
