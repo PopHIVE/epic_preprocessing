@@ -1,0 +1,16 @@
+[
+  {
+    "file": "raw/staging_rotavirus_tests_monthly/Encounters_Crosstab_2026-12-18T09_20_26.xlsx",
+    "md5": "9881507b819465ac12ec9df40654de72",
+    "date_processed": "2026-12-18 10:38:38.177454",
+    "Session Title": "Number of Encounters by (Abnormal) Lab Components and State of Residence and Diagnosis (Encounter)",
+    "Session ID": "2891846",
+    "Data Model": "Encounters",
+    "Population Base": "All Encounters",
+    "Population Criteria Filters": "Country of Residence: United States of America",
+    "Session Date Range": "1/1/2023 - 11/28/2026 (Based On Encounter Start Date)",
+    "Measure": "Number of Encounters",
+    "Export User": "Anne Shapiro",
+    "Date of Export": "12/18/2026"
+  }
+]

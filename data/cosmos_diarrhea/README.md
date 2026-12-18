@@ -2,7 +2,9 @@
 
 Epic Cosmos SlicerDicer measures for acute gastrointestinal illness: all-cause
 diarrhea (ICD-10-CM A00-A09, R19.7), nausea and vomiting (ICD-10-CM R11.\*),
-rotaviral enteritis (ICD-10-CM A08.0), and cyclospora lab testing, weekly by state and (where available) age.
+rotaviral enteritis (ICD-10-CM A08.0), cyclospora lab testing, and positive
+rotavirus lab results across all encounter types, weekly (monthly for the
+rotavirus lab measure) by state and (where available) age.
 
 This is a dcf data source project, initialized with `dcf::dcf_add_source`.
 
@@ -17,9 +19,11 @@ dcf_process()  # run ingest.R
 |---|---|---|
 | `standard/data_weekly.csv.gz` | `geography` x `age` x `time` | ED encounters (diarrhea, nausea/vomiting, rotavirus, all-cause denominator) full-joined with all-encounter-type diarrhea and its denominator |
 | `standard/weekly_tests.csv.gz` | `geography` x `time` | Cyclospora tests performed and positives, plus the all-ages diarrhea and total-encounter counts |
+| `standard/rotavirus_tests_monthly.csv.gz` | `geography` x `time` (monthly) | Encounters (any type) with an abnormal rotavirus lab component, total encounters, and the percent |
 
-`time` is the Saturday ending each Sunday-Saturday Epic week. Partial weeks at
-the start and end of an export's date range are dropped.
+`time` is the Saturday ending each Sunday-Saturday Epic week (weekly files) or
+the last day of the month (monthly file). Partial weeks/months at the start and
+end of an export's date range are dropped.
 
 ## Raw exports
 
@@ -32,6 +36,10 @@ range, export date) that produced the current `standard/` files.
 | `raw/staging_diarrhea_wide/` | 2889282 — "Number of ED Encounters by ED Diagnoses and Age at Time of Visit Range and State of Residence" (last export 2026-12-14) | Year, Week, State of Residence (any order; resolved by header label) | ED Diagnoses buckets (all-cause diarrhea A00-09 R19.7; Nausea and vomiting R11.\*; rotavirus A08.0; norovirus A08.11, parsed but not yet released; Total) x Age at Time of Visit |
 | `raw/staging_diarrhea_all_encounters_weekly_wide/` | All encounter types, diarrhea | Year, Week, State of Residence | diarrhea; None of the above (dropped); Total x age |
 | `raw/staging_cyclospora_weekly_wide/` | Cyclospora lab components | Year, Week, Abnormal Lab Components, State of Residence | cyclospora tests; Total |
+| `raw/staging_rotavirus_tests_monthly/` | 2891846 — "Number of Encounters by (Abnormal) Lab Components and State of Residence and Diagnosis (Encounter)" (last export 2026-12-18) | Year, Month, State of Residence | (Abnormal) Lab Components (rotavirus; Total) x Diagnosis (Encounter) (Rotaviral enteritis A08.0; Total) |
+
+Population base for the rotavirus lab sessions: **All Encounters**, Country of
+Residence = United States of America.
 
 Population base for the ED crosstab: **All ED Encounters**, Country of
 Residence = United States of America.
@@ -65,7 +73,12 @@ outcome/bucket labels, row 13 = age labels, row 14 = id column headers, row 15+
 Residence, Year, Week) are named by matching row 14 against `ED_ID_LABELS`, so
 exports with either row order parse; an unrecognized or ambiguous label
 **stops the run** rather than silently landing on the wrong measure or column.
-Extend those maps when a bucket or row dimension is added or re-worded. The all-encounters and cyclospora parsers have their own
+Extend those maps when a bucket or row dimension is added or re-worded. The
+rotavirus parser locates its header row by content, names id columns via the
+same `ED_ID_LABELS`, matches the two column-label rows against
+`ROTA_LAB_PATTERNS` / `ROTA_DX_PATTERNS`, and maps each lab x diagnosis
+combination to a measure through `ROTA_MEASURES`.
+The all-encounters and cyclospora parsers have their own
 label handling in `process_diarrhea_all_encounters_weekly_wide()` and
 `process_cyclospora_weekly_wide()`.
 
@@ -86,6 +99,19 @@ label handling in `process_diarrhea_all_encounters_weekly_wide()` and
   a subset of `epic_n_ed_diarrhea`. It is a rare coded diagnosis: most
   state/age/week cells are suppressed, so state-level rotavirus values are
   mostly the imputed 5 — use the flag.
+- **Rotavirus lab results (monthly file).** `epic_n_rotavirus_abnormal_lab`
+  counts encounters of any type with an abnormal rotavirus lab component (any
+  diagnosis). The percent uses *all* encounters as the denominator, so it is a
+  burden measure, not test positivity (the export has no tests-performed
+  count). It is distinct from `epic_n_ed_rotavirus` (ED encounters with an
+  A08.0 diagnosis, weekly, by age). About 45% of state-months are suppressed
+  and imputed as 5 — use the `_suppressed_flag` columns. "(Abnormal) Lab
+  Components" in the export means a positive result.
+- **A08.0 columns not released.** The rotavirus session also splits each
+  count by Diagnosis (Encounter) = A08.0. The parser recognizes those columns
+  (`ROTA_MEASURES`) but only `ROTA_RELEASED` (the lab count and its
+  denominator) is written: the all-encounter A08.0 count was suppressed in
+  about 66% of state-months vs 45% for the lab count.
 - **ED vs all encounter types.** `epic_*_ed_*` columns are restricted to
   emergency department encounters; `epic_n_all_diarrhea` and
   `epic_n_encounters_total_weekly` cover encounters of any type. The `ed_`

@@ -5,11 +5,11 @@
     {
       "path": "ingest.R",
       "manual": false,
-      "last_run": "2026-12-14 09:24:05",
+      "last_run": "2026-12-18 10:38:39",
       "frequency": 0,
-      "run_time": 15.2,
+      "run_time": 16.81,
       "last_status": {
-        "log": ["── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──", "✔ dplyr     1.2.1     ✔ readr     2.2.0", "✔ forcats   1.0.1     ✔ stringr   1.6.0", "✔ ggplot2   4.0.3     ✔ tibble    3.3.1", "✔ lubridate 1.9.5     ✔ tidyr     1.3.2", "✔ purrr     1.2.2     ", "── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──", "✖ dplyr::filter() masks stats::filter()", "✖ dplyr::lag()    masks stats::lag()", "ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors", "Rows: 3314 Columns: 3", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r── Column specification ────────────────────────────────────────────────────────", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\rDelimiter: \"\\t\"", "chr (3): geography, geography_name, state", "", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r", "", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\rℹ Use `spec()` to retrieve the full column specification for this data.", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\rℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r", "Processing week file: ED Encounters_Crosstab_2026-12-14T07_53_08.xlsx", "  Row dimensions: State of Residence / Year / Week", "  ED Diagnoses blocks found: diarrhea, vomiting, norovirus, rotavirus, all_encounters", "  Dropping 84084 row(s) from unreleased norovirus bucket"],
+        "log": ["── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──", "✔ dplyr     1.2.1     ✔ readr     2.2.0", "✔ forcats   1.0.1     ✔ stringr   1.6.0", "✔ ggplot2   4.0.3     ✔ tibble    3.3.1", "✔ lubridate 1.9.5     ✔ tidyr     1.3.2", "✔ purrr     1.2.2     ", "── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──", "✖ dplyr::filter() masks stats::filter()", "✖ dplyr::lag()    masks stats::lag()", "ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors", "Rows: 3314 Columns: 3", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r── Column specification ────────────────────────────────────────────────────────", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\rDelimiter: \"\\t\"", "chr (3): geography, geography_name, state", "", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r", "", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\rℹ Use `spec()` to retrieve the full column specification for this data.", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\rℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.", "⠙ processing source cosmos_diarrhea (./data/cosmos_diarrhea/ingest.R)\r", "Processing week file: ED Encounters_Crosstab_2026-12-14T07_53_08.xlsx", "  Row dimensions: State of Residence / Year / Week", "  ED Diagnoses blocks found: diarrhea, vomiting, norovirus, rotavirus, all_encounters", "  Dropping 84084 row(s) from unreleased norovirus bucket", "Processing rotavirus lab monthly file: Encounters_Crosstab_2026-12-18T09_20_26.xlsx", "  Row dimensions: Year / Month / State of Residence; measures: rotavirus_lab_and_icd, rotavirus_abnormal_lab, rotavirus_icd, encounters_total", "  Dropped 1 partial month(s)", "  Kept 52 of 65 geographies (non-US / catch-all rows dropped)", "  Dropping unreleased rotavirus column(s): rotavirus_lab_and_icd, rotavirus_icd", "Rotavirus monthly: 2392 rows, 52 geographies, 2023-01-31 to 2026-10-31", "  imputed cells, epic_n_rotavirus_abnormal_lab: 1074 (44.9%)", "  imputed cells, epic_n_encounters_total: 0 (0.0%)"],
         "success": true
       }
     }
@@ -28,11 +28,13 @@
     },
     "data_weekly_ed.csv.gz": {
       "ed": "10/8/2026"
-    }
+    },
+    "rotavirus_tests_monthly.csv.gz": "12/18/2026"
   },
   "standard_state": {
-    "./data/cosmos_diarrhea/measure_info.json": "404a47352868e5e62e340f1e62c2469b",
+    "./data/cosmos_diarrhea/measure_info.json": "74fa1a918114e21edf2733c9bdaac9a0",
     "./data/cosmos_diarrhea/standard/data_weekly.csv.gz": "ccc8000d87c6435c0c327eee46b48a32",
+    "./data/cosmos_diarrhea/standard/rotavirus_tests_monthly.csv.gz": "f8049b68109835a06bc3a22b03180100",
     "./data/cosmos_diarrhea/standard/weekly_tests.csv.gz": "ef8b1f177f66637eac06b1d59a1031d2"
   }
 }
