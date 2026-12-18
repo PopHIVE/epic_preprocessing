@@ -732,11 +732,195 @@ if (UPDATE_NON_ED) {
 }
 
 # =============================================================================
+# 3b. Rotavirus abnormal lab results (all encounter types), monthly
+#     -> standard/rotavirus_tests_monthly.csv.gz
+# =============================================================================
+# Session 2891846: "Number of Encounters by (Abnormal) Lab Components and
+# State of Residence and Diagnosis (Encounter)", population base All
+# Encounters, Country of Residence = United States of America.
+# Layout (located by content, not fixed rows): a two-level column crosstab
+#   label row 1: "(Abnormal) Lab Components" -> rotavirus | Total (outer group,
+#                filled only on its first column; carried rightward)
+#   label row 2: "Diagnosis (Encounter)" -> Rotaviral enteritis A08.0 | Total
+#   header row : Year, Month, State of Residence (any order)
+#   data rows  : Year / Month fill down; one row per state
+# The four lab x diagnosis cells map to:
+#   rotavirus x A08.0 -> rotavirus_lab_and_icd (positive lab AND coded A08.0)
+#   rotavirus x Total -> rotavirus_abnormal_lab (positive lab, any diagnosis)
+#   Total     x A08.0 -> rotavirus_icd (coded A08.0, any lab)
+#   Total     x Total -> encounters_total (denominator)
+# An export with only the lab row (no diagnosis split) still parses: the
+# diagnosis is then treated as Total.
+# Only the lab measure and its denominator are released (ROTA_RELEASED). The
+# A08.0 columns are recognized, so the export parses, but dropped: the ICD
+# count is suppressed far more often than the lab count (66% vs 45% of
+# state-months), and ED A08.0 diagnoses are already in data_weekly.csv.gz.
+# =============================================================================
+
+ROTA_LAB_PATTERNS <- c(rotavirus = "^rotavirus", total = "^Total")
+ROTA_DX_PATTERNS  <- c(a08 = "A08\\.0", total = "^Total")
+ROTA_MEASURES <- c(
+  "rotavirus|a08" = "rotavirus_lab_and_icd",
+  "rotavirus|total" = "rotavirus_abnormal_lab",
+  "total|a08" = "rotavirus_icd",
+  "total|total" = "encounters_total"
+)
+ROTA_RELEASED <- c("rotavirus_abnormal_lab", "encounters_total")
+
+process_rotavirus_lab_wide <- function(file, password = NULL) {
+  message("Processing rotavirus lab monthly file: ", basename(file))
+
+  loaded <- load_slicerdicer_xlsx(file, password)
+  all_rows <- loaded$all_rows
+  meta <- loaded$meta
+
+  # Header row = first row (after the metadata block) whose first cell is a
+  # known row dimension; the value-column labels sit on the row(s) above it
+  hdr <- which(seq_len(nrow(all_rows)) > 9 & trimws(all_rows[[1]]) %in% names(ED_ID_LABELS))[1]
+  if (is.na(hdr)) stop("Could not locate the row-dimension header in ", basename(file), call. = FALSE)
+
+  id_raw <- trimws(as.character(all_rows[hdr, ]))
+  id_cols <- which(id_raw != "")
+  id_std <- unname(ED_ID_LABELS[id_raw[id_cols]])
+  if (any(is.na(id_std)) || anyDuplicated(id_std) > 0) {
+    stop(
+      "Unrecognized row dimension(s) in ", basename(file), ": ",
+      paste(sprintf("'%s'", id_raw[id_cols]), collapse = ", "),
+      ". Update ED_ID_LABELS in ingest.R.", call. = FALSE
+    )
+  }
+  if (!"Month" %in% id_raw[id_cols]) {
+    stop("Rotavirus lab export ", basename(file), " is not by Month (row dimensions: ",
+         paste(id_raw[id_cols], collapse = " / "), "); only monthly exports are ingested.",
+         call. = FALSE)
+  }
+  val_cols <- setdiff(seq_len(ncol(all_rows)), id_cols)
+  # Column-label rows: non-blank in the value columns, between metadata and header
+  lbl_rows <- Filter(
+    function(r) any(trimws(as.character(all_rows[r, val_cols])) != ""),
+    10:(hdr - 1)
+  )
+  if (!length(lbl_rows) %in% 1:2) {
+    stop("Expected 1-2 column-label rows above the header in ", basename(file),
+         ", found ", length(lbl_rows), call. = FALSE)
+  }
+  lab_raw <- trimws(as.character(all_rows[lbl_rows[1], val_cols]))
+  lab_raw[lab_raw == ""] <- NA
+  lab_raw <- zoo::na.locf(lab_raw, na.rm = FALSE)  # outer group spans columns
+  lab_std <- match_outcome_labels(lab_raw, ROTA_LAB_PATTERNS)
+  dx_std <- if (length(lbl_rows) == 2) {
+    match_outcome_labels(trimws(as.character(all_rows[lbl_rows[2], val_cols])), ROTA_DX_PATTERNS)
+  } else {
+    rep("total", length(val_cols))
+  }
+  val_std <- unname(ROTA_MEASURES[paste(lab_std, dx_std, sep = "|")])
+  if (anyNA(val_std) || anyDuplicated(val_std) > 0) {
+    stop("Unexpected lab x diagnosis column combination in ", basename(file),
+         ". Update ROTA_MEASURES in ingest.R.", call. = FALSE)
+  }
+  message("  Row dimensions: ", paste(id_raw[id_cols], collapse = " / "),
+          "; measures: ", paste(val_std, collapse = ", "))
+
+  data_raw <- all_rows[(hdr + 1):nrow(all_rows), c(id_cols, val_cols), drop = FALSE]
+  colnames(data_raw) <- c(id_std, val_std)
+  rownames(data_raw) <- NULL
+  data_raw <- data_raw %>%
+    mutate(across(c(year_raw, time_raw, state_name), ~ na_if(trimws(iconv(.x, to = "UTF-8", sub = "")), ""))) %>%
+    tidyr::fill(year_raw, time_raw, .direction = "down") %>%
+    filter(!is.na(state_name))
+
+  n_before <- n_distinct(data_raw$time_raw, data_raw$year_raw)
+  # Partial months at the ends of the range carry day ranges ("Nov 1 – Nov 28")
+  data_raw <- data_raw %>%
+    filter(time_raw %in% month.abb) %>%
+    mutate(time = lubridate::ceiling_date(
+      as.Date(paste(year_raw, match(time_raw, month.abb), "01", sep = "-")), "month"
+    ) - lubridate::days(1))
+  n_partial <- n_before - n_distinct(data_raw$time)
+  if (n_partial > 0) message("  Dropped ", n_partial, " partial month(s)")
+
+  n_states_raw <- n_distinct(data_raw$state_name)
+  data_long <- data_raw %>%
+    select(state_name, time, all_of(val_std)) %>%
+    tidyr::pivot_longer(all_of(val_std), names_to = "measure", values_to = "val") %>%
+    mutate(value = unsuppress_value(val), suppressed = is_suppressed(val)) %>%
+    select(state_name, time, measure, value, suppressed) %>%
+    map_state_to_geography()
+  message("  Kept ", n_distinct(data_long$geography), " of ", n_states_raw,
+          " geographies (non-US / catch-all rows dropped)")
+
+  list(data = data_long, metadata = meta)
+}
+
+build_rotavirus_lab_table <- function(data_long) {
+  wide <- data_long %>%
+    mutate(suppressed = as.integer(suppressed)) %>%
+    pivot_wider(id_cols = c(geography, time), names_from = measure,
+                values_from = c(value, suppressed), names_glue = "{.value}__{measure}")
+
+  if (anyDuplicated(wide[c("geography", "time")]) > 0) stop("Duplicate geography/time rows in rotavirus lab data")
+  needed <- paste0("value__", ROTA_RELEASED)
+  if (!all(needed %in% names(wide))) {
+    stop("Rotavirus export is missing measure(s): ",
+         paste(setdiff(needed, names(wide)), collapse = ", "), call. = FALSE)
+  }
+  if (anyNA(wide[needed])) stop("Unparsed (non-numeric, non-suppressed) rotavirus cells remain")
+
+  unreleased <- setdiff(unique(data_long$measure), ROTA_RELEASED)
+  if (length(unreleased) > 0) {
+    message("  Dropping unreleased rotavirus column(s): ", paste(unreleased, collapse = ", "))
+  }
+
+  # Suppressed numerators are already imputed as 5, so a suppressed percent is
+  # 5 / denominator * 100; its flag is set if numerator or denominator was
+  # suppressed.
+  wide %>%
+    transmute(
+      geography,
+      time = format(time, "%Y-%m-%d"),
+      epic_n_rotavirus_abnormal_lab = value__rotavirus_abnormal_lab,
+      epic_n_rotavirus_abnormal_lab_suppressed_flag = suppressed__rotavirus_abnormal_lab,
+      epic_n_encounters_total = value__encounters_total,
+      epic_n_encounters_total_suppressed_flag = suppressed__encounters_total,
+      epic_pct_rotavirus_abnormal_lab = 100 * value__rotavirus_abnormal_lab / value__encounters_total,
+      epic_pct_rotavirus_abnormal_lab_suppressed_flag =
+        pmax(suppressed__rotavirus_abnormal_lab, suppressed__encounters_total)
+    ) %>%
+    arrange(geography, time)
+}
+
+read_single_staging <- function(folder) {
+  f <- list.files(folder, "\\.xlsx$", full.names = TRUE)
+  if (length(f) != 1L) stop(folder, " must hold exactly one .xlsx export (found ", length(f), ")")
+  f
+}
+
+rota_monthly_result <- process_rotavirus_lab_wide(
+  read_single_staging("raw/staging_rotavirus_tests_monthly"), xlsx_password
+)
+write_metadata_json(list(rota_monthly_result), "raw/staging_rotavirus_tests_monthly.json")
+
+rota_monthly_standard <- build_rotavirus_lab_table(rota_monthly_result$data)
+
+message(sprintf(
+  "Rotavirus monthly: %d rows, %d geographies, %s to %s", nrow(rota_monthly_standard),
+  n_distinct(rota_monthly_standard$geography),
+  min(rota_monthly_standard$time), max(rota_monthly_standard$time)
+))
+for (fl in grep("^epic_n_.*_suppressed_flag$", names(rota_monthly_standard), value = TRUE)) {
+  message(sprintf("  imputed cells, %s: %d (%.1f%%)", sub("_suppressed_flag$", "", fl),
+                  sum(rota_monthly_standard[[fl]]), 100 * mean(rota_monthly_standard[[fl]])))
+}
+
+vroom::vroom_write(rota_monthly_standard, "standard/rotavirus_tests_monthly.csv.gz", ",")
+
+# =============================================================================
 # 4. Record processed state
 # =============================================================================
 
 process <- dcf::dcf_process_record()
 process$vintages$data_weekly.csv.gz$ed <- wide_results[[1]]$metadata[["Date of Export"]]
+process$vintages$rotavirus_tests_monthly.csv.gz <- rota_monthly_result$metadata[["Date of Export"]]
 if (UPDATE_NON_ED) {
   process$vintages$data_weekly.csv.gz$all_encounters <-
     all_encounters_weekly_results[[1]]$metadata[["Date of Export"]]
